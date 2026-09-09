@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237c3aed%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23a07cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2218%22%20fill=%22url%28%23g%29%22/%3E%3Ctext%20x=%2232%22%20y=%2245%22%20text-anchor=%22middle%22%20font-family=%22Inter,Segoe%20UI,system-ui,sans-serif%22%20font-size=%2238%22%20font-weight=%22800%22%20fill=%22%23fff%22%3EW%3C/text%3E%3C/svg%3E" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WordGuess — Live chat games for TikTok & Twitch streams</title>
 <meta name="description" content="Turn your TikTok or Twitch chat into the game. Word Guess, Scramble, Tug of War and Drop 4 — live, interactive OBS overlays your viewers play in real time. Free download for Windows." />
@@ -60,6 +61,25 @@
   .brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;font-size:20px;letter-spacing:-0.02em}
   .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
     font-size:18px;box-shadow:0 6px 22px #a855f755}
+
+  /* Wordmark: a round, played in the nav bar. Letters sit as dim blanks,
+     then land one at a time, flashing accent on the way in. The animation is
+     declared only on .play so the class can genuinely restart it, and so the
+     mark is fully legible if the script never runs. */
+  .brand .wm{display:inline-flex}
+  .brand .wm i{display:inline-block;font-style:normal;color:var(--txt)}
+  .brand .wm.play i{
+    animation:wmReveal .36s cubic-bezier(.22,.8,.24,1) both;
+    animation-delay:calc(var(--i) * 40ms + 90ms);
+  }
+  @keyframes wmReveal{
+    0%  {color:var(--faint);transform:scale(1)}
+    45% {color:var(--accent);transform:scale(1.14)}
+    100%{color:var(--txt);transform:scale(1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .brand .wm.play i{animation:none;color:var(--txt);transform:none}
+  }
   .nav .links{display:flex;gap:26px;margin-left:8px}
   .nav .links a{color:var(--muted);font-size:14.5px;font-weight:500;transition:color .15s}
   .nav .links a:hover{color:var(--txt)}
@@ -169,6 +189,10 @@
   .plan .price{font-family:'Space Grotesk';font-weight:700;font-size:46px;margin:10px 0 2px;letter-spacing:-0.02em}
   .plan .price small{font-size:16px;color:var(--faint);font-weight:500}
   .plan .sub{color:var(--faint);font-size:13.5px;margin-bottom:22px}
+  .plan .launch{display:inline-block;font-family:'JetBrains Mono';font-size:11.5px;
+    color:#e9d5ff;background:#a855f71f;border:1px solid #a855f755;border-radius:8px;
+    padding:5px 10px;margin:0 0 14px}
+  .plan .launch b{color:#fff;font-weight:700}
   .plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
   .plan li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}
   .plan li .ck{color:var(--green);flex:none}
@@ -250,7 +274,7 @@
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 10.828 16h2.344a2 2 0 0 1 1.414.586L16 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.544-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.152A4 4 0 0 0 17.32 5z"/></svg></span>WordGuess</a>
+    <a href="#top" class="brand" aria-label="WordGuess"><span class="wm" aria-hidden="true"><i style="--i:0">W</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">d</i><i style="--i:4">G</i><i style="--i:5">u</i><i style="--i:6">e</i><i style="--i:7">s</i><i style="--i:8">s</i></span></a>
     <div class="links">
       <a href="#games">Games</a>
       <a href="#how">How it works</a>
@@ -387,21 +411,26 @@
     <div class="pricing">
       <div class="plan reveal">
         <h3>Free</h3>
+        <div class="price">$0<small> forever</small></div>
         <div class="sub">Everything you need to get started, free.</div>
         <ul>
           <li><span class="ck">✓</span> All four game modes</li>
           <li><span class="ck">✓</span> Splat FX, themes, sounds & leaderboards</li>
           <li><span class="ck">✓</span> 1 hour / day of live-connected play</li>
           <li><span class="ck">✓</span> One platform at a time</li>
+          <li><span class="ck">✓</span> Game + splat overlays</li>
         </ul>
         <a href="#download" class="btn btn-ghost">Download free</a>
       </div>
       <div class="plan pro reveal">
         <span class="ptag">ONE-TIME</span>
         <h3>Pro</h3>
+        <div class="price">$19<small> once</small></div>
+        <div class="launch">Launch price <b>$14</b> with code <b>LAUNCH14</b> at checkout</div>
         <div class="sub">A single upgrade for streamers who run it daily. No subscription.</div>
         <ul>
           <li><span class="ck">✓</span> <b style="color:var(--txt)">Unlimited</b> live play — no daily limit</li>
+          <li><span class="ck">✓</span> Live chat overlay with real emotes on stream</li>
           <li><span class="ck">✓</span> TikTok + Twitch at the same time</li>
           <li><span class="ck">✓</span> Shareable public overlay link</li>
           <li><span class="ck">✓</span> Everything in Free</li>
@@ -421,6 +450,7 @@
     </div>
     <div class="faq">
       <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once.</div></details>
+      <details class="reveal"><summary>How many computers can I use Pro on?<span class="chev">＋</span></summary><div class="body">Two. A streaming PC and a laptop, for example. Your key activates online the first time you use it on each machine, then works offline after that. Moving to a new computer? Click Remove license on the old one and the slot frees up straight away.</div></details>
       <details class="reveal"><summary>Do I need anything to connect to TikTok?<span class="chev">＋</span></summary><div class="body">TikTok works right away through a free shared connection. For the most reliable results, a built-in setup screen helps you grab your own free key (about a minute) so you're on your own quota. Twitch needs nothing extra.</div></details>
       <details class="reveal"><summary>Will Windows warn me when I open it?<span class="chev">＋</span></summary><div class="body">It may show a SmartScreen notice because the app isn't code-signed yet — click “More info” then “Run anyway.” It runs entirely on your own computer.</div></details>
       <details class="reveal"><summary>Does it work with OBS / Streamlabs?<span class="chev">＋</span></summary><div class="body">Yes — the overlay is a standard browser source at 1920×1080, so it works in OBS, Streamlabs and anything that supports browser sources.</div></details>
@@ -445,7 +475,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 10.828 16h2.344a2 2 0 0 1 1.414.586L16 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.544-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.152A4 4 0 0 0 17.32 5z"/></svg></span>WordGuess</div>
+        <div class="brand" aria-label="WordGuess" role="img"><span class="wm" aria-hidden="true"><i style="--i:0">W</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">d</i><i style="--i:4">G</i><i style="--i:5">u</i><i style="--i:6">e</i><i style="--i:7">s</i><i style="--i:8">s</i></span></div>
         <div class="muted">Live chat games for TikTok &amp; Twitch streamers. Your overlay, your machine, your audience.</div>
       </div>
       <div class="foot-links">
@@ -476,7 +506,12 @@
 
   // --- download / pro destinations (set these when live) ---
   var DOWNLOAD_URL = 'https://github.com/byteplayhq/wordguess/releases/latest/download/WordGuess-Windows.zip';   // direct zip of the newest release — downloads immediately, no GitHub page, no per-release edit
-  var PRO_URL = '';        // e.g. Lemon Squeezy checkout
+  // Paste the Lemon Squeezy checkout URL here once the store is approved.
+  // PRO_COUPON pre-applies the launch code so the price shown on the page is
+  // the price at checkout, instead of asking people to type it in.
+  var PRO_URL = '';
+  var PRO_COUPON = 'LAUNCH14';
+  var SUPPORT_URL = 'https://github.com/byteplayhq/wordguess/issues';
 
   function notice(msg){
     var n = $('notice'); if(!n) return;
@@ -487,14 +522,46 @@
     if(url){ window.location.href = url; } else { notice(soonMsg); }
   }
 
+
+  // Play once on load, and again on hover. Restarting a CSS animation needs
+  // the class off, a forced reflow, then on again: without the reflow the
+  // browser coalesces both changes and nothing happens.
+  document.querySelectorAll('.brand .wm').forEach(function(wm){
+    function play(){
+      wm.classList.remove('play');
+      void wm.offsetWidth;
+      wm.classList.add('play');
+    }
+    play();
+    var brand = wm.closest('.brand');
+    if(brand) brand.addEventListener('mouseenter', play);
+  });
+
   // download buttons
   ['heroDownload','ctaDownload'].forEach(function(id){
     var b = $(id); if(b) b.setAttribute('href', DOWNLOAD_URL);
   });
   var proBtn = $('proBtn');
-  if(proBtn) proBtn.addEventListener('click', function(e){ e.preventDefault(); gotoOrNotice(PRO_URL, 'Pro checkout opens at launch.'); });
+  if(proBtn){
+    if(PRO_URL){
+      var href = PRO_URL;
+      if(PRO_COUPON){
+        href += (href.indexOf('?') > -1 ? '&' : '?')
+             + 'checkout%5Bdiscount_code%5D=' + encodeURIComponent(PRO_COUPON);
+      }
+      proBtn.setAttribute('href', href);
+    } else {
+      // No checkout yet. Send them somewhere real rather than announcing that
+      // the store is unfinished.
+      proBtn.setAttribute('href', SUPPORT_URL);
+      proBtn.addEventListener('click', function(e){
+        e.preventDefault(); notice('Pro keys are being issued by hand right now. Get in touch and I will sort you out.');
+        setTimeout(function(){ window.open(SUPPORT_URL, '_blank', 'noopener'); }, 900);
+      });
+    }
+  }
   var contact = $('contactLink');
-  if(contact) contact.addEventListener('click', function(e){ e.preventDefault(); notice('Add your contact link here.'); });
+  if(contact) contact.setAttribute('href', SUPPORT_URL);
 
   // sticky header
   var hdr = $('hdr');
