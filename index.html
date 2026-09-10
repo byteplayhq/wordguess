@@ -512,6 +512,11 @@
   var PRO_URL = '';
   var PRO_COUPON = 'LAUNCH14';
   var SUPPORT_URL = 'https://github.com/byteplayhq/wordguess/issues';
+  // Split so the address is not sitting in the page source for harvesters.
+  var SUPPORT_MAIL = ['byteplayhq', 'outlook.com'].join('@');
+  function mailto(subject){
+    return 'mailto:' + SUPPORT_MAIL + '?subject=' + encodeURIComponent(subject);
+  }
 
   function notice(msg){
     var n = $('notice'); if(!n) return;
@@ -551,17 +556,13 @@
       }
       proBtn.setAttribute('href', href);
     } else {
-      // No checkout yet. Send them somewhere real rather than announcing that
-      // the store is unfinished.
-      proBtn.setAttribute('href', SUPPORT_URL);
-      proBtn.addEventListener('click', function(e){
-        e.preventDefault(); notice('Pro keys are being issued by hand right now. Get in touch and I will sort you out.');
-        setTimeout(function(){ window.open(SUPPORT_URL, '_blank', 'noopener'); }, 900);
-      });
+      // No checkout yet. Someone ready to buy should reach a person, not a
+      // bug tracker, and never a message saying the store is unfinished.
+      proBtn.setAttribute('href', mailto('WordGuess Pro'));
     }
   }
   var contact = $('contactLink');
-  if(contact) contact.setAttribute('href', SUPPORT_URL);
+  if(contact) contact.setAttribute('href', mailto('WordGuess'));
 
   // sticky header
   var hdr = $('hdr');
