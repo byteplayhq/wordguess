@@ -214,6 +214,33 @@
   .cta-band h2{margin-bottom:12px}
   .cta-band p{color:var(--muted);font-size:17px;margin-bottom:28px}
 
+
+  /* waitlist form: lives inside the Pro card, so it has to sit on the
+     card's own background rather than the page's */
+  .wl{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  /* Stacked, not side by side. The Pro card is narrow, and a button reading
+     "Join the waitlist" leaves the input about 60px wide next to it, which
+     looks broken rather than compact. */
+  .wl .row{display:flex;flex-direction:column;gap:8px}
+  /* An author display rule outranks the browser default for [hidden], so
+     without this the form stays on screen after a successful signup. */
+  .wl .row[hidden]{display:none}
+  .wl input[type=email]{flex:1;min-width:0;font-family:inherit;font-size:14.5px;
+    padding:11px 14px;border-radius:999px;border:1px solid var(--line2);
+    background:#0c0c14;color:var(--txt);transition:border-color .15s,box-shadow .15s}
+  .wl input[type=email]::placeholder{color:var(--faint)}
+  .wl input[type=email]:focus{outline:none;border-color:var(--accent);
+    box-shadow:0 0 0 3px #a855f733}
+  .wl .btn{flex:none;width:100%;justify-content:center}
+  .wl .btn[disabled]{opacity:.6;cursor:default}
+  .wl .msg{font-size:13px;line-height:1.5;min-height:1.2em;color:var(--muted)}
+  .wl .msg.ok{color:var(--green)}
+  .wl .msg.bad{color:#fca5a5}
+  /* The honeypot has to be reachable by a bot parsing the DOM and invisible
+     to a person, so it is moved off-screen rather than display:none, which
+     some bots skip. Never focusable, never announced. */
+  .wl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
   /* footer */
   footer{border-top:1px solid var(--line2);padding:46px 0 38px;margin-top:30px}
   .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
@@ -406,7 +433,7 @@
     <div class="sec-head reveal">
       <span class="kicker">Pricing</span>
       <h2>Free to start. One-time to go Pro.</h2>
-      <p>No subscription, ever. Pro is not on sale yet, so the free version is the whole app today.</p>
+      <p>No subscription, ever. Pro isn't on sale yet, so the free version is the whole app today.</p>
     </div>
     <div class="pricing">
       <div class="plan reveal">
@@ -427,7 +454,7 @@
         <h3>Pro</h3>
         <div class="price">$19<small> once</small></div>
         <div class="launch">Waitlist gets it for <b>$14</b> at launch</div>
-        <div class="sub">Not on sale yet. Join the waitlist and I will email you the moment it is, with the launch price locked in.</div>
+        <div class="sub">Not on sale yet. Join the waitlist and we'll email you as soon as it opens, with the launch price locked in.</div>
         <ul>
           <li><span class="ck">✓</span> <b style="color:var(--txt)">Unlimited</b> live play — no daily limit</li>
           <li><span class="ck">✓</span> Live chat overlay with real emotes on stream</li>
@@ -435,7 +462,17 @@
           <li><span class="ck">✓</span> Shareable public overlay link</li>
           <li><span class="ck">✓</span> Everything in Free</li>
         </ul>
-        <a href="#" class="btn btn-primary" id="proBtn">Join the waitlist</a>
+        <form class="wl" id="wlForm" novalidate>
+          <div class="row">
+            <input type="email" id="wlEmail" name="email" placeholder="you@email.com"
+                   autocomplete="email" required aria-label="Your email address">
+            <button type="submit" class="btn btn-primary" id="proBtn">Join the waitlist</button>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="msg" id="wlMsg" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -449,8 +486,8 @@
       <h2>Good to know</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once, and it is not on sale yet.</div></details>
-      <details class="reveal"><summary>When can I buy Pro?<span class="chev">＋</span></summary><div class="body">Soon. I am still setting up somewhere to take payment properly rather than rushing it. Join the waitlist and you will hear the day it opens, at the launch price of $14 instead of $19. No charge and nothing to cancel in the meantime.</div></details>
+      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once, and it isn't on sale yet.</div></details>
+      <details class="reveal"><summary>When can I buy Pro?<span class="chev">＋</span></summary><div class="body">Soon. We're setting payment up properly rather than rushing it out the door. Join the waitlist and you'll hear the day it opens, at the launch price of $14 instead of $19. Nothing to pay and nothing to cancel in the meantime.</div></details>
       <details class="reveal"><summary>How many computers can I use Pro on?<span class="chev">＋</span></summary><div class="body">Two. A streaming PC and a laptop, for example. Your key activates online the first time you use it on each machine, then works offline after that. Moving to a new computer? Click Remove license on the old one and the slot frees up straight away.</div></details>
       <details class="reveal"><summary>Do I need anything to connect to TikTok?<span class="chev">＋</span></summary><div class="body">TikTok works right away through a free shared connection. For the most reliable results, a built-in setup screen helps you grab your own free key (about a minute) so you're on your own quota. Twitch needs nothing extra.</div></details>
       <details class="reveal"><summary>Will Windows warn me when I open it?<span class="chev">＋</span></summary><div class="body">It may show a SmartScreen notice because the app isn't code-signed yet — click “More info” then “Run anyway.” It runs entirely on your own computer.</div></details>
@@ -545,6 +582,67 @@
     if(brand) brand.addEventListener('mouseenter', play);
   });
 
+
+  // --- waitlist ---------------------------------------------------------
+  // Posts to the activation Worker, which stores one KV record per address.
+  // If that call cannot be made at all the mailto takes over, so a signup is
+  // never silently dropped just because the Worker is down.
+  var WAITLIST_URL = 'https://wordguess-activation.issalamebot.workers.dev/waitlist';
+
+  function wireWaitlist(){
+    var form = $('wlForm'), input = $('wlEmail'), msg = $('wlMsg'), btn = $('proBtn');
+    if(!form || !input || !btn) return;
+
+    function say(text, kind){
+      msg.textContent = text || '';
+      msg.className = 'msg' + (kind ? ' ' + kind : '');
+    }
+    function fallback(){
+      // Worker unreachable. Hand them the mail client rather than an apology.
+      say("Couldn't reach the server. Opening your email instead.", '');
+      window.location.href = mailto('WordGuess Pro waitlist');
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = (input.value || '').trim();
+      // Cheap client-side check so an obvious typo does not need a round trip.
+      if(email.length < 6 || email.indexOf('@') < 1 || email.indexOf('.', email.indexOf('@')) < 0){
+        say("That doesn't look like an email address.", 'bad');
+        input.focus();
+        return;
+      }
+      var hp = form.querySelector('input[name=website]');
+      btn.disabled = true;
+      say('Adding you\u2026', '');
+
+      fetch(WAITLIST_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email, website: hp ? hp.value : '', src: 'landing' })
+      }).then(function(r){
+        return r.json().then(function(d){ return { status: r.status, data: d }; });
+      }).then(function(res){
+        btn.disabled = false;
+        // 404 means the Worker is up but this route is not deployed yet.
+        // That is a deploy-order mistake, not something a visitor should be
+        // shown, so treat it exactly like the Worker being unreachable.
+        if(res.status === 404){ fallback(); return; }
+        if(res.data && res.data.ok){
+          form.querySelector('.row').hidden = true;
+          say(res.data.already
+            ? "You're already on the list. We'll be in touch at launch."
+            : "You're on the list. We'll email you the day Pro opens, at $14.", 'ok');
+        } else {
+          say((res.data && res.data.reason) || 'Something went wrong. Try again in a minute.', 'bad');
+        }
+      }).catch(function(){
+        btn.disabled = false;
+        fallback();
+      });
+    });
+  }
+
   // download buttons
   ['heroDownload','ctaDownload'].forEach(function(id){
     var b = $(id); if(b) b.setAttribute('href', DOWNLOAD_URL);
@@ -560,9 +658,8 @@
       proBtn.setAttribute('href', href);
     } else {
       // No checkout yet, so the button joins the waitlist instead of
-      // pretending to sell. An email is honest and needs no backend; swap
-      // PRO_URL back in the day there is a real checkout.
-      proBtn.setAttribute('href', mailto('WordGuess Pro waitlist'));
+      // pretending to sell. Swap PRO_URL back in the day there is one.
+      wireWaitlist();
     }
   }
   var contact = $('contactLink');
