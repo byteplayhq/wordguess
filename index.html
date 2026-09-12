@@ -406,7 +406,7 @@
     <div class="sec-head reveal">
       <span class="kicker">Pricing</span>
       <h2>Free to start. One-time to go Pro.</h2>
-      <p>No subscription. Pay once, keep it.</p>
+      <p>No subscription, ever. Pro is not on sale yet, so the free version is the whole app today.</p>
     </div>
     <div class="pricing">
       <div class="plan reveal">
@@ -423,11 +423,11 @@
         <a href="#download" class="btn btn-ghost">Download free</a>
       </div>
       <div class="plan pro reveal">
-        <span class="ptag">ONE-TIME</span>
+        <span class="ptag">COMING SOON</span>
         <h3>Pro</h3>
         <div class="price">$19<small> once</small></div>
-        <div class="launch">Launch price <b>$14</b> with code <b>LAUNCH14</b> at checkout</div>
-        <div class="sub">A single upgrade for streamers who run it daily. No subscription.</div>
+        <div class="launch">Waitlist gets it for <b>$14</b> at launch</div>
+        <div class="sub">Not on sale yet. Join the waitlist and I will email you the moment it is, with the launch price locked in.</div>
         <ul>
           <li><span class="ck">✓</span> <b style="color:var(--txt)">Unlimited</b> live play — no daily limit</li>
           <li><span class="ck">✓</span> Live chat overlay with real emotes on stream</li>
@@ -435,7 +435,7 @@
           <li><span class="ck">✓</span> Shareable public overlay link</li>
           <li><span class="ck">✓</span> Everything in Free</li>
         </ul>
-        <a href="#" class="btn btn-primary" id="proBtn">Get Pro</a>
+        <a href="#" class="btn btn-primary" id="proBtn">Join the waitlist</a>
       </div>
     </div>
   </div>
@@ -449,7 +449,8 @@
       <h2>Good to know</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once.</div></details>
+      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once, and it is not on sale yet.</div></details>
+      <details class="reveal"><summary>When can I buy Pro?<span class="chev">＋</span></summary><div class="body">Soon. I am still setting up somewhere to take payment properly rather than rushing it. Join the waitlist and you will hear the day it opens, at the launch price of $14 instead of $19. No charge and nothing to cancel in the meantime.</div></details>
       <details class="reveal"><summary>How many computers can I use Pro on?<span class="chev">＋</span></summary><div class="body">Two. A streaming PC and a laptop, for example. Your key activates online the first time you use it on each machine, then works offline after that. Moving to a new computer? Click Remove license on the old one and the slot frees up straight away.</div></details>
       <details class="reveal"><summary>Do I need anything to connect to TikTok?<span class="chev">＋</span></summary><div class="body">TikTok works right away through a free shared connection. For the most reliable results, a built-in setup screen helps you grab your own free key (about a minute) so you're on your own quota. Twitch needs nothing extra.</div></details>
       <details class="reveal"><summary>Will Windows warn me when I open it?<span class="chev">＋</span></summary><div class="body">It may show a SmartScreen notice because the app isn't code-signed yet — click “More info” then “Run anyway.” It runs entirely on your own computer.</div></details>
@@ -481,6 +482,7 @@
       <div class="foot-links">
         <div class="foot-col"><h5>Product</h5><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
         <div class="foot-col"><h5>Support</h5><a href="#faq">FAQ</a><a href="#how">Setup guide</a><a href="#" id="contactLink">Contact</a></div>
+        <div class="foot-col"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a></div>
       </div>
     </div>
     <div class="foot-bottom">
@@ -494,6 +496,7 @@
 
 <div id="cookie" class="hide">
   We use a tiny bit of local storage to remember your preferences. No tracking, no ads.
+  <a href="privacy.html" style="color:var(--accent);text-decoration:underline">Privacy Policy</a>.
   <div class="row"><button class="btn btn-primary" id="cookieOk">Got it</button></div>
 </div>
 
@@ -556,9 +559,10 @@
       }
       proBtn.setAttribute('href', href);
     } else {
-      // No checkout yet. Someone ready to buy should reach a person, not a
-      // bug tracker, and never a message saying the store is unfinished.
-      proBtn.setAttribute('href', mailto('WordGuess Pro'));
+      // No checkout yet, so the button joins the waitlist instead of
+      // pretending to sell. An email is honest and needs no backend; swap
+      // PRO_URL back in the day there is a real checkout.
+      proBtn.setAttribute('href', mailto('WordGuess Pro waitlist'));
     }
   }
   var contact = $('contactLink');

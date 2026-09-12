@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237c3aed%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23a07cff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2218%22%20fill=%22url%28%23g%29%22/%3E%3Ctext%20x=%2232%22%20y=%2245%22%20text-anchor=%22middle%22%20font-family=%22Inter,Segoe%20UI,system-ui,sans-serif%22%20font-size=%2238%22%20font-weight=%22800%22%20fill=%22%23fff%22%3EW%3C/text%3E%3C/svg%3E" />
+<title>Privacy Policy &mdash; WordGuess</title>
+<meta name="description" content="What WordGuess sends off your computer and what it does not. No analytics, no accounts, no chat logging. A line-by-line list of every outbound connection the app makes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<div class="bg-atmos"></div>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="WordGuess"><span class="wm" aria-hidden="true"><i>W</i><i>o</i><i>r</i><i>d</i><i>G</i><i>u</i><i>e</i><i>s</i><i>s</i></span></a>
+    <div class="spacer"></div>
+    <a href="index.html" class="back">Back to WordGuess</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<h1>Privacy Policy</h1>
+<div class="updated">Last updated 10 September 2026</div>
+<p class="lede">WordGuess runs on your computer, not on ours. There is no account to create, no analytics in the app or on this website, and your chat is never sent to us. This page lists every connection the app makes and exactly what goes over it.</p>
+
+<div class="note" id="who">
+  <p><strong>Who controls this data.</strong> WordGuess is made by ByteplayHQ, an independent developer. For anything on this page, including a request to see or delete your data, email <a data-mail="WordGuess privacy">&#8230;</a>. That address is read by the person who wrote the app.</p>
+</div>
+
+<h2 id="site">1. This website</h2>
+<p>There is no analytics script on this site. No Google Analytics, no Meta pixel, no session recording, no advertising tags. We do not know who visits.</p>
+<p>The only thing stored in your browser is a small preference in local storage that remembers you dismissed the cookie notice. It never leaves your browser and it identifies nothing.</p>
+<p>The site is hosted on GitHub Pages and loads fonts from Google Fonts. Those two services will see your IP address and browser user agent as part of serving the page, in the ordinary way any web host does. That is their processing, under their own privacy policies, and we receive nothing from it.</p>
+
+<h2 id="app">2. What the app sends, and where</h2>
+<p>WordGuess starts a server on your own machine. Everything the game does, the words, the scores, the overlays, the timing, happens locally. These are the only outbound connections it makes.</p>
+
+<table>
+  <thead><tr><th>Connection</th><th>When</th><th>What is sent</th></tr></thead>
+  <tbody>
+    <tr>
+      <td data-label="Connection"><strong>Our activation server</strong><br>(Cloudflare Workers)</td>
+      <td data-label="When">When you activate Pro, and roughly monthly to renew. Never in the free version.</td>
+      <td data-label="What is sent">Your licence key and a one-way SHA-256 hash of a Windows machine identifier. Nothing else. No username, no stream, no IP beyond what any web request necessarily reveals.</td>
+    </tr>
+    <tr>
+      <td data-label="Connection"><strong>GitHub</strong></td>
+      <td data-label="When">Once when the app starts.</td>
+      <td data-label="What is sent">A request asking what the latest released version is. GitHub sees your IP and the app name and version in the user agent. We do not receive a copy.</td>
+    </tr>
+    <tr>
+      <td data-label="Connection"><strong>TikTok, via EulerStream</strong></td>
+      <td data-label="When">Only while you are connected to a TikTok live.</td>
+      <td data-label="What is sent">The TikTok username you typed, so the service can stream that room's public chat, gifts and follows back to your machine.</td>
+    </tr>
+    <tr>
+      <td data-label="Connection"><strong>Twitch</strong></td>
+      <td data-label="When">Only while you are connected to a Twitch channel.</td>
+      <td data-label="What is sent">A standard chat connection to the channel you named, plus profile and emote images loaded from Twitch's own CDN.</td>
+    </tr>
+    <tr>
+      <td data-label="Connection"><strong>7TV</strong></td>
+      <td data-label="When">Only if third-party emotes are turned on.</td>
+      <td data-label="What is sent">A request for the emote set of the channel you are connected to, and the emote images themselves.</td>
+    </tr>
+    <tr>
+      <td data-label="Connection"><strong>Cloudflare Tunnel</strong></td>
+      <td data-label="When">Only if you switch on the optional share overlay.</td>
+      <td data-label="What is sent">Creates a temporary public web address pointing at the overlay on your machine, so you can open it on another device. Off by default. It closes when you turn it off or close the app.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <p><strong>What is never sent anywhere:</strong> your chat messages, your viewers' usernames, your gift or subscriber data, your scores and leaderboards, your settings, your word lists, or anything you type into the controller. None of it reaches us, because there is nowhere for it to go. We do not operate a server that receives it.</p>
+</div>
+
+<h2 id="machineid">3. The machine identifier</h2>
+<p>To stop one licence being passed around, Pro is tied to the computers it runs on. WordGuess reads a machine identifier that Windows generates at install time, hashes it with SHA-256, and sends only the hash. The hash cannot be reversed back into the original value, and the original value was never tied to your name, your Microsoft account, or your hardware serial numbers in the first place.</p>
+<p>It tells us that two activations came from the same computer, or from different ones. It tells us nothing else about that computer or about you.</p>
+
+<h2 id="stored">4. What we hold, and for how long</h2>
+<table>
+  <thead><tr><th>Data</th><th>Why</th><th>Kept</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Data">Licence key identifier</td><td data-label="Why">To tell valid keys from invalid ones and to revoke shared ones.</td><td data-label="Kept">While the licence exists.</td></tr>
+    <tr><td data-label="Data">Hashed machine identifiers on that key</td><td data-label="Why">To enforce the two-machine limit.</td><td data-label="Kept">Until you remove the licence from that machine, or we reset your seats.</td></tr>
+    <tr><td data-label="Data">Your email, if you join the Pro waitlist</td><td data-label="Why">To tell you once when Pro goes on sale. Nothing else is ever sent to it.</td><td data-label="Kept">Until you ask to come off, or until launch, whichever is first.</td></tr>
+    <tr><td data-label="Data">The email address you bought with</td><td data-label="Why">It is embedded in the key so we can find your licence when you write in for support or a seat reset.</td><td data-label="Kept">While the licence exists.</td></tr>
+    <tr><td data-label="Data">Support emails</td><td data-label="Why">To answer you, and to remember the conversation if you write again.</td><td data-label="Kept">Up to 2 years, then deleted.</td></tr>
+  </tbody>
+</table>
+<p>That is the whole list. There is no profile, no usage history, and no record of when or how often you ran the app.</p>
+
+<h2 id="local">5. What stays on your computer</h2>
+<p>Your settings, your licence file, your saved players and scores, and your word lists are stored in ordinary files next to the app. They never sync anywhere. Deleting the app folder deletes them. Nobody can recover them for you, including us.</p>
+
+<h2 id="payment">6. Payment</h2>
+<p>Pro is not on sale yet, so right now nothing is charged and no payment data exists. When it does open, checkout will be handled by a third-party payment provider and we will never see or store your card details. What would reach us is your email address, an order reference, and the fact that a payment succeeded. This page will be updated with the provider's name before the first sale, not after it.</p>
+
+<h2 id="legalbasis">7. Legal basis and your rights</h2>
+<p>Where UK or EU data protection law applies, we rely on <strong>performance of a contract</strong> for the activation data, because you cannot have a licensed copy without it, and on <strong>legitimate interests</strong> for keeping support correspondence and for preventing licence fraud.</p>
+<p>You have the right to ask what we hold about you, to have it corrected, to have it deleted, to object to how we use it, and to receive a copy. Email <a data-mail="WordGuess data request">&#8230;</a> and we will answer within 30 days. There is no charge.</p>
+<p>Asking us to delete your activation record will end your Pro licence, because the record is what makes the licence work. We will tell you that before doing it, not after.</p>
+<p>If you think we have handled your data badly, you can complain to the data protection authority where you live.</p>
+
+<h2 id="sharing">8. Who else sees it</h2>
+<p>We do not sell data, share it for advertising, or hand it to data brokers. The only third parties involved are the ones listed above, each doing a specific job: hosting the activation server, processing your payment, and providing the platform connections you switch on yourself. We would only disclose anything further if a court ordered it.</p>
+
+<h2 id="children">9. Children</h2>
+<p>WordGuess is not aimed at children under 13 and we do not knowingly collect anything from them. If you believe a child has given us data, email us and we will delete it.</p>
+
+<h2 id="transfers">10. Where the data sits</h2>
+<p>The activation server runs on Cloudflare's global network, so the small amount of data described above may be stored or processed outside your country, including in the United States, under the safeguards Cloudflare applies as a processor.</p>
+
+<h2 id="changes">11. Changes</h2>
+<p>If this policy changes, the date at the top changes with it. If we ever start collecting something new, it will be listed in the tables above before it starts, not quietly afterwards.</p>
+
+<h2 id="contact">12. Contact</h2>
+<p><a data-mail="WordGuess privacy">&#8230;</a>. A real person reads it.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="index.html">WordGuess</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="#" id="contactLink">Contact</a>
+    </div>
+    <div class="foot-bottom">&copy; <span id="yr">2026</span> WordGuess. Not affiliated with TikTok, Twitch, or any platform named on this site.</div>
+  </div>
+</footer>
+
+<script>
+  // Address is assembled here rather than sitting in the markup, so the
+  // harvesters that scrape mailto: links off legal pages come up empty.
+  (function(){
+    var mail = ['byteplayhq','outlook.com'].join('@');
+    var c = document.getElementById('contactLink');
+    if(c){ c.setAttribute('href', 'mailto:' + mail + '?subject=' + encodeURIComponent('WordGuess')); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mail]'), function(el){
+      el.textContent = mail;
+      el.setAttribute('href', 'mailto:' + mail + '?subject=' + encodeURIComponent(el.getAttribute('data-mail') || 'WordGuess'));
+    });
+    var y = document.getElementById('yr');
+    if(y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
