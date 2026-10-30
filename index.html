@@ -225,6 +225,9 @@
   /* An author display rule outranks the browser default for [hidden], so
      without this the form stays on screen after a successful signup. */
   .wl .row[hidden]{display:none}
+  /* Same reason: the buy button and the waitlist swap with [hidden]. */
+  .wl[hidden],.plan .btn[hidden],.buynote[hidden]{display:none}
+  .buynote{margin-top:10px;text-align:center;font-size:12.5px;color:var(--faint)}
   .wl input[type=email]{flex:1;min-width:0;font-family:inherit;font-size:14.5px;
     padding:11px 14px;border-radius:999px;border:1px solid var(--line2);
     background:#0c0c14;color:var(--txt);transition:border-color .15s,box-shadow .15s}
@@ -433,7 +436,7 @@
     <div class="sec-head reveal">
       <span class="kicker">Pricing</span>
       <h2>Free to start. One-time to go Pro.</h2>
-      <p>No subscription, ever. Pro isn't on sale yet, so the free version is the whole app today.</p>
+      <p>No subscription, ever. Try everything free, upgrade once if your chat loves it.</p>
     </div>
     <div class="pricing">
       <div class="plan reveal">
@@ -450,11 +453,11 @@
         <a href="#download" class="btn btn-ghost">Download free</a>
       </div>
       <div class="plan pro reveal">
-        <span class="ptag">COMING SOON</span>
+        <span class="ptag">LAUNCH PRICE</span>
         <h3>Pro</h3>
         <div class="price">$19<small> once</small></div>
-        <div class="launch">Waitlist gets it for <b>$14</b> at launch</div>
-        <div class="sub">Not on sale yet. Join the waitlist and we'll email you as soon as it opens, with the launch price locked in.</div>
+        <div class="launch">Launch price <b>$14</b>, regular $19</div>
+        <div class="sub">One payment, yours to keep. Your key arrives by email in seconds, and there is a 14 day money-back guarantee.</div>
         <ul>
           <li><span class="ck">✓</span> <b style="color:var(--txt)">Unlimited</b> live play — no daily limit</li>
           <li><span class="ck">✓</span> Live chat overlay with real emotes on stream</li>
@@ -462,7 +465,9 @@
           <li><span class="ck">✓</span> Shareable public overlay link</li>
           <li><span class="ck">✓</span> Everything in Free</li>
         </ul>
-        <form class="wl" id="wlForm" novalidate>
+        <a href="#pricing" class="btn btn-primary" id="buyBtn">Get Pro for $14</a>
+        <div class="buynote">Secure checkout by Gumroad. Sales tax handled for you.</div>
+        <form class="wl" id="wlForm" novalidate hidden>
           <div class="row">
             <input type="email" id="wlEmail" name="email" placeholder="you@email.com"
                    autocomplete="email" required aria-label="Your email address">
@@ -486,13 +491,13 @@
       <h2>Good to know</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once, and it isn't on sale yet.</div></details>
-      <details class="reveal"><summary>When can I buy Pro?<span class="chev">＋</span></summary><div class="body">Soon. We're setting payment up properly rather than rushing it out the door. Join the waitlist and you'll hear the day it opens, at the launch price of $14 instead of $19. Nothing to pay and nothing to cancel in the meantime.</div></details>
+      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once.</div></details>
+      <details class="reveal"><summary>How do I get my Pro key?<span class="chev">＋</span></summary><div class="body">Checkout runs on Gumroad, which handles the payment and any sales tax. Your key is on the receipt Gumroad emails you, usually within seconds. Paste it into the app under License and Pro switches on. Lost the email? Gumroad's library page has it, or email us and we will resend it.</div></details>
       <details class="reveal"><summary>How many computers can I use Pro on?<span class="chev">＋</span></summary><div class="body">Two. A streaming PC and a laptop, for example. Your key activates online the first time you use it on each machine, then works offline after that. Moving to a new computer? Click Remove license on the old one and the slot frees up straight away.</div></details>
       <details class="reveal"><summary>Do I need anything to connect to TikTok?<span class="chev">＋</span></summary><div class="body">TikTok works right away through a free shared connection. For the most reliable results, a built-in setup screen helps you grab your own free key (about a minute) so you're on your own quota. Twitch needs nothing extra.</div></details>
       <details class="reveal"><summary>Will Windows warn me when I open it?<span class="chev">＋</span></summary><div class="body">It may show a SmartScreen notice because the app isn't code-signed yet — click “More info” then “Run anyway.” It runs entirely on your own computer.</div></details>
       <details class="reveal"><summary>Does it work with OBS / Streamlabs?<span class="chev">＋</span></summary><div class="body">Yes — the overlay is a standard browser source at 1920×1080, so it works in OBS, Streamlabs and anything that supports browser sources.</div></details>
-      <details class="reveal"><summary>Is my account safe?<span class="chev">＋</span></summary><div class="body">The app connects to public live chat the same way a viewer does. It never asks for your TikTok or Twitch password, and everything runs locally on your machine.</div></details>
+      <details class="reveal"><summary>Is my account safe?<span class="chev">＋</span></summary><div class="body">WordGuess only reads your public live chat. It never asks for your TikTok or Twitch password and everything runs on your own computer. Twitch chat comes through Twitch's own chat servers. TikTok has no official API for LIVE chat, so TikTok support uses a widely used community connector instead; it is not made or endorsed by TikTok, and a change on TikTok's side can break it until we ship a fix.</div></details>
     </div>
   </div>
 </section>
@@ -519,7 +524,7 @@
       <div class="foot-links">
         <div class="foot-col"><h5>Product</h5><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
         <div class="foot-col"><h5>Support</h5><a href="#faq">FAQ</a><a href="#how">Setup guide</a><a href="#" id="contactLink">Contact</a></div>
-        <div class="foot-col"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a></div>
+        <div class="foot-col"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
     </div>
     <div class="foot-bottom">
@@ -546,10 +551,11 @@
 
   // --- download / pro destinations (set these when live) ---
   var DOWNLOAD_URL = 'https://github.com/byteplayhq/wordguess/releases/latest/download/WordGuess-Windows.zip';   // direct zip of the newest release — downloads immediately, no GitHub page, no per-release edit
-  // Paste the Lemon Squeezy checkout URL here once the store is approved.
-  // PRO_COUPON pre-applies the launch code so the price shown on the page is
-  // the price at checkout, instead of asking people to type it in.
-  var PRO_URL = '';
+  // The Gumroad product URL, e.g. 'https://byteplayhq.gumroad.com/l/wordguess-pro'.
+  // PRO_COUPON goes on the end of it (Gumroad applies an offer code from the
+  // URL path), so the $14 on the page is the $14 at checkout. Empty PRO_URL =
+  // not on sale: the buy button is swapped back for the waitlist form.
+  var PRO_URL = 'https://byteplayhq.gumroad.com/l/wordguess-pro';
   var PRO_COUPON = 'LAUNCH14';
   var SUPPORT_URL = 'https://github.com/byteplayhq/wordguess/issues';
   // Split so the address is not sitting in the page source for harvesters.
@@ -647,18 +653,17 @@
   ['heroDownload','ctaDownload'].forEach(function(id){
     var b = $(id); if(b) b.setAttribute('href', DOWNLOAD_URL);
   });
-  var proBtn = $('proBtn');
-  if(proBtn){
+  var buyBtn = $('buyBtn');
+  if(buyBtn){
     if(PRO_URL){
-      var href = PRO_URL;
-      if(PRO_COUPON){
-        href += (href.indexOf('?') > -1 ? '&' : '?')
-             + 'checkout%5Bdiscount_code%5D=' + encodeURIComponent(PRO_COUPON);
-      }
-      proBtn.setAttribute('href', href);
+      buyBtn.setAttribute('href', PRO_URL.replace(/\/+$/, '') + (PRO_COUPON ? '/' + encodeURIComponent(PRO_COUPON) : ''));
     } else {
-      // No checkout yet, so the button joins the waitlist instead of
-      // pretending to sell. Swap PRO_URL back in the day there is one.
+      // No checkout, so offer the waitlist instead of a button that sells
+      // nothing.
+      buyBtn.hidden = true;
+      var note = document.querySelector('.buynote'); if(note) note.hidden = true;
+      var tag = document.querySelector('.plan .ptag'); if(tag) tag.textContent = 'COMING SOON';
+      var wl = $('wlForm'); if(wl) wl.hidden = false;
       wireWaitlist();
     }
   }
