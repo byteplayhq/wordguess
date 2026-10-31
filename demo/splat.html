@@ -40,6 +40,103 @@ const socket = (function () {
   };
 })();
 window.WGDemoSocket = socket;
+
+(function () {
+  var _st = window.setTimeout, _si = window.setInterval,
+      _ct = window.clearTimeout, _ci = window.clearInterval,
+      _raf = window.requestAnimationFrame, _caf = window.cancelAnimationFrame;
+  var paused = false, live = {}, frames = [];
+  // Our handles start well above any the browser will hand out, so clear()
+  // can tell one of ours from a native one and pass the rest through.
+  var seq = 1e9;
+
+  function stop(rec) { if (rec.h) (rec.repeat ? _ci : _ct)(rec.h); rec.h = 0; }
+  function arm(rec, ms) {
+    rec.due = Date.now() + ms;
+    rec.h = rec.repeat
+      ? _si(function () { rec.due = Date.now() + rec.ms; rec.fn(); }, ms)
+      : _st(function () { delete live[rec.id]; rec.fn(); }, ms);
+  }
+  function make(repeat) {
+    var native = repeat ? _si : _st;
+    return function (fn, ms) {
+      // setTimeout('code') and the like: hand it straight to the browser.
+      if (typeof fn !== 'function') return native.apply(window, arguments);
+      var extra = [].slice.call(arguments, 2);
+      var rec = {
+        id: ++seq, repeat: repeat, ms: ms > 0 ? ms : 0, h: 0, due: 0, rest: 0,
+        fn: extra.length ? function () { fn.apply(window, extra); } : fn
+      };
+      live[rec.id] = rec;
+      if (paused) rec.rest = rec.ms;   // armed on resume, with its full wait
+      else arm(rec, rec.ms);
+      return rec.id;
+    };
+  }
+  function drop(id) {
+    var rec = live[id];
+    if (!rec) return false;
+    delete live[id];
+    stop(rec);
+    return true;
+  }
+
+  window.setTimeout = make(false);
+  window.setInterval = make(true);
+  window.clearTimeout = function (id) { if (!drop(id)) _ct(id); };
+  window.clearInterval = function (id) { if (!drop(id)) _ci(id); };
+
+  window.requestAnimationFrame = function (fn) {
+    if (!paused) return _raf.call(window, fn);
+    // A loop that re-requests itself parks here, so it unwinds after one more
+    // body and picks up where it left off on resume.
+    var id = ++seq;
+    frames.push({ id: id, fn: fn });
+    return id;
+  };
+  window.cancelAnimationFrame = function (id) {
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].id === id) { frames.splice(i, 1); return; }
+    }
+    if (_caf) _caf.call(window, id);
+  };
+
+  function setPaused(on) {
+    if (on === paused) return;
+    paused = on;
+    var now = Date.now();
+    Object.keys(live).forEach(function (k) {
+      var rec = live[k];
+      if (on) { rec.rest = Math.max(0, rec.due - now); stop(rec); }
+      // An interval resumes on a fresh full period rather than the sliver that
+      // was left. Nobody can tell, and it keeps this honest about phase.
+      else { arm(rec, rec.repeat ? rec.ms : rec.rest); }
+    });
+    if (!on) {
+      var q = frames; frames = [];
+      q.forEach(function (f) { _raf.call(window, f.fn); });
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.wg === 1 && d.ev === 'vis') setPaused(!d.on);
+  });
+
+  // A frame that lazy-loads while it is already out of view would otherwise
+  // run from boot until the parent's first message arrives. Start held if the
+  // parent has marked us as one it manages and we are nowhere near the
+  // viewport. The marker matters: a demo embedded by a page that never sends
+  // these messages, like the standalone previews in demo/, must not start
+  // paused and then wait forever for a resume that is not coming.
+  try {
+    var fe = window.frameElement;
+    if (fe && fe.hasAttribute('data-wg-vis')) {
+      var r = fe.getBoundingClientRect(), vh = parent.innerHeight || 0;
+      if (r.bottom < 0 || r.top > vh) paused = true;
+    }
+  } catch (e) { /* cross-origin: keep running */ }
+})();
 const fx=document.getElementById('fxCanvas'), fg=fx.getContext('2d'), FW=1920, FH=1080;
 const slimeImg=new Image(); slimeImg.src='assets/slime.webp';
 const poopImg=new Image(); poopImg.src='assets/poop.webp';
@@ -165,23 +262,67 @@ frame(performance.now());
   sock.fire('state', { soundsEnabled: true, splatVolume: 56 });
 
   // ---- buttons -----------------------------------------------------------
+  // Every size below is in canvas pixels, multiplied by --wgk. This document
+  // is 1920x1080 and whoever embeds it scales the whole frame down to fit,
+  // so a 14px label styled here arrives on screen at 14px times that scale.
+  // --wgk is the inverse of the scale, which keeps the buttons the same size
+  // on screen whether the frame is a third of 1920 on a desktop card or a
+  // sixth of it on a phone. Hardcoding the multiplier is what made them five
+  // pixels tall at phone widths.
   var css = document.createElement('style');
   css.textContent =
-    '.wg-demo-ui{position:fixed;left:0;right:0;bottom:26px;z-index:50;' +
-      'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px;' +
+    ':root{--wgk:2.8}' +
+    '.wg-demo-ui{position:fixed;left:0;right:0;bottom:calc(26px * var(--wgk));z-index:50;' +
+      'display:flex;gap:calc(10px * var(--wgk));justify-content:center;flex-wrap:wrap;' +
+      'padding:0 calc(16px * var(--wgk));' +
       'transition:opacity .28s ease,transform .28s ease}' +
-    '.wg-demo-ui.is-busy{opacity:0;transform:translateY(8px);pointer-events:none}' +
-    '.wg-demo-ui button{font:600 14px Inter,system-ui,sans-serif;color:#f4f4f8;cursor:pointer;' +
-      'display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;' +
-      'background:#191926e6;border:1px solid #2a2a3a;' +
-      '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);' +
+    '.wg-demo-ui.is-busy{opacity:0;transform:translateY(calc(8px * var(--wgk)));pointer-events:none}' +
+    '.wg-demo-ui button{font:600 calc(14px * var(--wgk))/1.2 Inter,system-ui,sans-serif;' +
+      'color:#f4f4f8;cursor:pointer;' +
+      'display:inline-flex;align-items:center;gap:calc(8px * var(--wgk));' +
+      'padding:calc(11px * var(--wgk)) calc(18px * var(--wgk));' +
+      'border-radius:calc(11px * var(--wgk));' +
+      'background:#191926e6;border:max(1px,calc(1px * var(--wgk))) solid #3a3a52;' +
+      'box-shadow:0 calc(6px * var(--wgk)) calc(16px * var(--wgk)) calc(-6px * var(--wgk)) rgba(0,0,0,.9),' +
+        'inset 0 1px 0 rgba(255,255,255,.1);' +
+      '-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);' +
       'transition:transform .12s ease,border-color .15s ease,background .15s ease}' +
-    '.wg-demo-ui button:hover{transform:translateY(-1px);border-color:#3f3f58;background:#20202fe6}' +
+    '.wg-demo-ui button:hover{transform:translateY(calc(-1px * var(--wgk)));' +
+      'border-color:#58587a;background:#20202fe6}' +
     '.wg-demo-ui button:active{transform:translateY(0)}' +
-    '.wg-demo-ui button:focus-visible{outline:2px solid #a855f7;outline-offset:2px}' +
-    '.wg-demo-ui .d{width:9px;height:9px;border-radius:50%;flex:none}' +
+    '.wg-demo-ui button:focus-visible{outline:calc(2px * var(--wgk)) solid #a855f7;' +
+      'outline-offset:calc(2px * var(--wgk))}' +
+    '.wg-demo-ui .d{width:calc(9px * var(--wgk));height:calc(9px * var(--wgk));' +
+      'border-radius:50%;flex:none}' +
     '@media (prefers-reduced-motion:reduce){.wg-demo-ui{transition:none}}';
   document.head.appendChild(css);
+
+  // How much the embedder shrank us. getBoundingClientRect on the iframe
+  // element reflects the transform, so this is the real on-screen size, and
+  // the frame is same-origin so reading it is allowed. Standalone (no parent)
+  // keeps the 2.8 default above.
+  function syncScale() {
+    var fe;
+    try { fe = window.frameElement; } catch (e) { return; }   // cross-origin
+    if (!fe) return;
+    var w = fe.getBoundingClientRect().width;
+    if (!w) return;
+    document.documentElement.style.setProperty('--wgk', (1920 / w).toFixed(3));
+  }
+  syncScale();
+  // Twice more, early: on a lazy-loaded frame the parent may not have applied
+  // its transform yet when this first runs, and a wrong --wgk would stick.
+  requestAnimationFrame(syncScale);
+  setTimeout(syncScale, 400);
+  // The page resizing does not resize us: our own viewport stays 1920 wide
+  // whatever the transform is, so window.onresize never fires, and watching
+  // the iframe is no good either because its layout box is a fixed 1920 and
+  // only its painted size changes. The box that actually moves is the one the
+  // iframe sits in, so watch that.
+  try {
+    var host = window.frameElement && window.frameElement.parentElement;
+    if (window.ResizeObserver && host) new ResizeObserver(syncScale).observe(host);
+  } catch (e) { /* cross-origin */ }
 
   var ui = document.createElement('div');
   ui.className = 'wg-demo-ui';

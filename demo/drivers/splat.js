@@ -33,23 +33,67 @@
   sock.fire('state', { soundsEnabled: true, splatVolume: 56 });
 
   // ---- buttons -----------------------------------------------------------
+  // Every size below is in canvas pixels, multiplied by --wgk. This document
+  // is 1920x1080 and whoever embeds it scales the whole frame down to fit,
+  // so a 14px label styled here arrives on screen at 14px times that scale.
+  // --wgk is the inverse of the scale, which keeps the buttons the same size
+  // on screen whether the frame is a third of 1920 on a desktop card or a
+  // sixth of it on a phone. Hardcoding the multiplier is what made them five
+  // pixels tall at phone widths.
   var css = document.createElement('style');
   css.textContent =
-    '.wg-demo-ui{position:fixed;left:0;right:0;bottom:26px;z-index:50;' +
-      'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px;' +
+    ':root{--wgk:2.8}' +
+    '.wg-demo-ui{position:fixed;left:0;right:0;bottom:calc(26px * var(--wgk));z-index:50;' +
+      'display:flex;gap:calc(10px * var(--wgk));justify-content:center;flex-wrap:wrap;' +
+      'padding:0 calc(16px * var(--wgk));' +
       'transition:opacity .28s ease,transform .28s ease}' +
-    '.wg-demo-ui.is-busy{opacity:0;transform:translateY(8px);pointer-events:none}' +
-    '.wg-demo-ui button{font:600 14px Inter,system-ui,sans-serif;color:#f4f4f8;cursor:pointer;' +
-      'display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;' +
-      'background:#191926e6;border:1px solid #2a2a3a;' +
-      '-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);' +
+    '.wg-demo-ui.is-busy{opacity:0;transform:translateY(calc(8px * var(--wgk)));pointer-events:none}' +
+    '.wg-demo-ui button{font:600 calc(14px * var(--wgk))/1.2 Inter,system-ui,sans-serif;' +
+      'color:#f4f4f8;cursor:pointer;' +
+      'display:inline-flex;align-items:center;gap:calc(8px * var(--wgk));' +
+      'padding:calc(11px * var(--wgk)) calc(18px * var(--wgk));' +
+      'border-radius:calc(11px * var(--wgk));' +
+      'background:#191926e6;border:max(1px,calc(1px * var(--wgk))) solid #3a3a52;' +
+      'box-shadow:0 calc(6px * var(--wgk)) calc(16px * var(--wgk)) calc(-6px * var(--wgk)) rgba(0,0,0,.9),' +
+        'inset 0 1px 0 rgba(255,255,255,.1);' +
+      '-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);' +
       'transition:transform .12s ease,border-color .15s ease,background .15s ease}' +
-    '.wg-demo-ui button:hover{transform:translateY(-1px);border-color:#3f3f58;background:#20202fe6}' +
+    '.wg-demo-ui button:hover{transform:translateY(calc(-1px * var(--wgk)));' +
+      'border-color:#58587a;background:#20202fe6}' +
     '.wg-demo-ui button:active{transform:translateY(0)}' +
-    '.wg-demo-ui button:focus-visible{outline:2px solid #a855f7;outline-offset:2px}' +
-    '.wg-demo-ui .d{width:9px;height:9px;border-radius:50%;flex:none}' +
+    '.wg-demo-ui button:focus-visible{outline:calc(2px * var(--wgk)) solid #a855f7;' +
+      'outline-offset:calc(2px * var(--wgk))}' +
+    '.wg-demo-ui .d{width:calc(9px * var(--wgk));height:calc(9px * var(--wgk));' +
+      'border-radius:50%;flex:none}' +
     '@media (prefers-reduced-motion:reduce){.wg-demo-ui{transition:none}}';
   document.head.appendChild(css);
+
+  // How much the embedder shrank us. getBoundingClientRect on the iframe
+  // element reflects the transform, so this is the real on-screen size, and
+  // the frame is same-origin so reading it is allowed. Standalone (no parent)
+  // keeps the 2.8 default above.
+  function syncScale() {
+    var fe;
+    try { fe = window.frameElement; } catch (e) { return; }   // cross-origin
+    if (!fe) return;
+    var w = fe.getBoundingClientRect().width;
+    if (!w) return;
+    document.documentElement.style.setProperty('--wgk', (1920 / w).toFixed(3));
+  }
+  syncScale();
+  // Twice more, early: on a lazy-loaded frame the parent may not have applied
+  // its transform yet when this first runs, and a wrong --wgk would stick.
+  requestAnimationFrame(syncScale);
+  setTimeout(syncScale, 400);
+  // The page resizing does not resize us: our own viewport stays 1920 wide
+  // whatever the transform is, so window.onresize never fires, and watching
+  // the iframe is no good either because its layout box is a fixed 1920 and
+  // only its painted size changes. The box that actually moves is the one the
+  // iframe sits in, so watch that.
+  try {
+    var host = window.frameElement && window.frameElement.parentElement;
+    if (window.ResizeObserver && host) new ResizeObserver(syncScale).observe(host);
+  } catch (e) { /* cross-origin */ }
 
   var ui = document.createElement('div');
   ui.className = 'wg-demo-ui';

@@ -1,0 +1,166 @@
+/* Playable demo sections for the landing page.
+ *
+ * Every class here is wg- prefixed on purpose. index.html already owns .sec,
+ * .wrap, .kicker and .msg, and the standalone previews in demo/ used those
+ * same names for different things. Dropping them in unprefixed would restyle
+ * half the page.
+ *
+ * Copy (kicker, h2, body text) deliberately uses the page's existing styles,
+ * so these sections read as part of the page rather than as something bolted
+ * onto it. Only the window, the chat panel and the switch are new.
+ *
+ * Colours come from index.html's :root. Nothing is redefined here.
+ */
+
+/* ---- layout: copy on the left, the stream window on the right ---- */
+.wg-demo{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);
+  gap:52px;align-items:center}
+/* inline-block, not block, so a PRO badge after it sits on the same line
+   rather than starting one of its own. The h2 below is a block either way. */
+.wg-copy .kicker{display:inline-block;margin-bottom:4px}
+.wg-copy h2{font-size:clamp(26px,3.2vw,38px);margin-top:0}
+.wg-copy .lede{color:var(--muted);font-size:17px;margin-bottom:20px}
+.wg-copy .lede b{color:var(--txt);font-weight:600}
+.wg-copy .hint{font-size:14px;color:var(--muted)}
+.wg-copy .hint + .hint{margin-top:9px}
+.wg-copy .hint b{color:var(--txt);font-weight:600}
+.wg-copy .wg-note{margin-top:16px;font-size:14px;font-weight:600;color:var(--green);min-height:21px}
+
+.wg-demo + .wg-demo{margin-top:80px}
+.wg-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:auto;gap:16px}
+/* Ambient bloom. Without it the window sits on flat black and reads as a
+   screenshot pasted onto the page rather than a thing with presence. */
+.wg-stage::before{content:"";position:absolute;inset:-14% -8% -22%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(44% 54% at 34% 28%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 72%),
+    radial-gradient(40% 46% at 76% 76%,color-mix(in srgb,#2f7dff 24%,transparent),transparent 74%);
+  filter:blur(56px);opacity:.45}
+.wg-stage > *{position:relative;z-index:1}
+
+/* The gradient-hairline frame. padding:1px over a gradient is the trick: the
+   parent is the border and the child covers all but one pixel of it. A flat
+   1px grey border is the single biggest giveaway of an undesigned card. */
+.wg-frame{border-radius:18px;padding:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 38%,rgba(255,255,255,.02));
+  box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 26px -10px rgba(0,0,0,.65),0 46px 90px -38px rgba(0,0,0,.95)}
+.wg-frame > .wg-inner{border-radius:17px;background:#0c0c13;overflow:hidden;
+  display:flex;flex-direction:column;height:100%}
+
+/* ---- stream-window chrome ---- */
+/* Says what the visitor is looking at before they read a word of copy.
+   Deliberately carries no viewer count or other number: an invented statistic
+   on a sales page is a lie, however small. */
+.wg-chrome{display:flex;align-items:center;gap:10px;flex:none;
+  padding:0 14px;height:40px;font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--faint);background:rgba(255,255,255,.028);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.wg-chrome .wg-live{display:inline-flex;align-items:center;gap:7px;color:#ffb9c0;
+  background:rgba(255,77,94,.14);border:1px solid rgba(255,77,94,.38);
+  border-radius:999px;padding:3px 10px;letter-spacing:.13em;font-size:10px}
+.wg-chrome .wg-live i{width:6px;height:6px;border-radius:50%;background:#ff4d5e;
+  box-shadow:0 0 9px #ff4d5e;animation:wgPulse 2.2s ease-in-out infinite}
+@keyframes wgPulse{50%{opacity:.35}}
+.wg-chrome .wg-scene{color:#b7b7c8}
+.wg-chrome .wg-right{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--faint)}
+
+/* ---- the overlay ---- */
+/* What sits behind the overlay, standing in for gameplay. Bright enough to
+   read as something, dark enough that white overlay text still holds up once
+   the frame is scaled down. A wash, not game footage. */
+.wg-scene-bg{position:relative;flex:1;min-height:0;
+  background:
+    radial-gradient(56% 72% at 22% 24%,rgba(226,150,86,.30),transparent 62%),
+    radial-gradient(52% 66% at 78% 76%,rgba(72,128,220,.28),transparent 64%),
+    radial-gradient(42% 52% at 54% 96%,rgba(224,88,162,.18),transparent 66%),
+    linear-gradient(158deg,#241e36 0%,#121319 58%,#08080c 100%)}
+/* The iframe runs at a true 1920x1080 and the whole frame is scaled to the
+   window, because an OBS browser source is always exactly 1920x1080. No crop:
+   the point is the overlay in its real proportion to the canvas. */
+.wg-ratio{width:100%;position:relative;overflow:hidden;aspect-ratio:16/9}
+/* Phone widths only: the window crops to the part of the canvas the overlay
+   draws in, so its height comes from that area rather than from 16:9.
+   demo-sections.js sets the height and the transform together. */
+.wg-ratio.wg-crop{aspect-ratio:auto}
+/* A cropped window is not showing 1920x1080 any more, so it stops claiming to.
+   demo-sections.js puts .wg-cropped on the section when that happens. */
+.wg-demo.wg-cropped .wg-dim{display:none}
+.wg-ratio iframe{position:absolute;top:0;left:0;width:1920px;height:1080px;
+  border:0;display:block;transform-origin:top left}
+
+/* ---- chat panel ---- */
+.wg-chat{height:188px}
+.wg-chat .wg-inner{background:linear-gradient(180deg,#0e0e16,#0a0a10)}
+.wg-log{flex:1 1 0;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  gap:5px;padding:12px 13px;font-size:13px;line-height:1.42}
+.wg-msg{opacity:0;transform:translateY(5px);animation:wgIn .24s ease forwards;
+  word-break:break-word;display:flex;align-items:flex-start;gap:7px}
+@keyframes wgIn{to{opacity:1;transform:none}}
+.wg-msg .plogo{width:14px;height:14px;flex:none;margin-top:3px}
+.wg-msg .plogo.tw{color:#a970ff}
+.wg-msg .plogo.tt{color:#dfe0ea}
+.wg-msg .u{font-weight:600;flex:none}
+.wg-msg .t{color:#c3c3d2;min-width:0}
+.wg-msg.sys{color:var(--faint);font-style:italic;font-size:12px}
+.wg-msg.sys .t{color:var(--faint)}
+.wg-msg.me .u{color:var(--green)}
+.wg-msg.me .t{color:var(--txt);font-weight:600}
+/* A bare 1-7 is the only thing Drop 4 counts as a vote. Marking those and
+   leaving the banter plain is how the panel teaches the mechanic. */
+.wg-msg.vote .t{color:var(--txt);font-weight:600;
+  background:color-mix(in srgb,var(--accent) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  border-radius:6px;padding:0 6px}
+
+.wg-form{display:flex;gap:7px;padding:11px;flex:none;
+  border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+.wg-form input{flex:1;min-width:0;background:#15151f;border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;padding:9px 11px;color:var(--txt);font:inherit;font-size:13px;outline:none;
+  transition:border-color .16s,box-shadow .16s}
+.wg-form input:focus{border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.wg-form input::placeholder{color:var(--faint)}
+.wg-form button{flex:none;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+  color:#fff;font:inherit;font-size:13px;font-weight:600;
+  background:linear-gradient(180deg,#b06bff,#8f3df0);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 6px 16px -8px rgba(168,85,247,.9)}
+.wg-form button:hover{filter:brightness(1.08)}
+.wg-form button:active{transform:translateY(1px)}
+
+/* ---- transparent / solid switch, in the window chrome ---- */
+/* The app ships both looks and they are genuinely different products to a
+   streamer, so the page lets you flip rather than picking one and hoping. */
+.wg-seg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.wg-seg button{background:none;border:0;box-shadow:none;border-radius:999px;cursor:pointer;
+  padding:4px 11px;font:inherit;font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  color:var(--faint);transition:color .15s,background .15s}
+.wg-seg button:hover{color:#cfcfdd}
+.wg-seg button[aria-pressed="true"]{color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+.wg-cap{margin-top:13px;font-size:12.5px;color:var(--faint)}
+
+@media (max-width:980px){
+  .wg-demo{grid-template-columns:minmax(0,1fr);gap:28px}
+  .wg-demo + .wg-demo{margin-top:56px}
+  .wg-stage::before{filter:blur(44px);opacity:.38}
+}
+/* On a phone the chrome bar has to choose. The switch is the useful part, so
+   the scene name goes: the heading two inches above already said which mode
+   this is. */
+@media (max-width:560px){
+  .wg-chrome{padding:0 10px;gap:8px}
+  /* Only the overlay window gives up its name; the chat panel keeps its
+     label, since "2 platforms" on its own says nothing. */
+  .wg-frame:not(.wg-chat) .wg-chrome .wg-scene{display:none}
+  .wg-chrome .wg-right{font-size:10px}
+  .wg-seg button{padding:4px 8px;font-size:10px;letter-spacing:0}
+  .wg-chat{height:164px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wg-msg{animation:none;opacity:1;transform:none}
+  .wg-chrome .wg-live i{animation:none}
+}

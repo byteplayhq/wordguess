@@ -31,7 +31,10 @@
     --radius:16px; --maxw:1140px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  /* scroll-padding keeps the sticky 70px header off the top of whatever an
+     in-page link lands on. Without it #try arrives with 65px of itself tucked
+     under the header. */
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
   body{background:var(--bg);color:var(--txt);
     font-family:'Inter',system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;line-height:1.6;letter-spacing:-0.011em;overflow-x:hidden}
@@ -95,54 +98,39 @@
   .hamburger{display:none;background:none;border:none;color:var(--txt);cursor:pointer;padding:6px}
 
   /* ---------- hero ---------- */
-  .hero{padding:150px 0 90px;position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero{padding:132px 0 62px;position:relative}
+  /* Single centred column. The overlay mock that used to sit in the right
+     half is gone: the playable demos below are the real thing, and a drawing
+     of the overlay above four working copies of it was the page's weakest
+     moment. Name kept so the markup and the media query still read true. */
+  .hero-grid{max-width:720px;margin:0 auto;text-align:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:12px;font-weight:500;
     color:var(--cyan);background:#22d3ee14;border:1px solid #22d3ee33;border-radius:999px;padding:6px 13px;margin-bottom:22px;text-transform:uppercase;letter-spacing:.06em}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-0.03em}
   h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{color:var(--muted);font-size:18.5px;margin:22px 0 32px;max-width:520px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .hero-note{display:flex;gap:18px;margin-top:22px;color:var(--faint);font-size:13px;flex-wrap:wrap}
+  .hero p.lead{color:var(--muted);font-size:18.5px;margin:22px auto 32px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .hero-note{display:flex;gap:18px;margin-top:22px;color:var(--faint);font-size:13px;flex-wrap:wrap;justify-content:center}
   .hero-note span{display:flex;align-items:center;gap:7px}
   .hero-note .ic{color:var(--green)}
 
-  /* overlay mock */
-  .mock{position:relative;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,#15151f,#0e0e16);
-    padding:20px;box-shadow:0 30px 80px #00000080, inset 0 1px 0 #ffffff0d}
-  .mock-tag{position:absolute;top:-12px;left:20px;font-family:'JetBrains Mono';font-size:11px;color:var(--faint);
-    background:#0e0e16;border:1px solid var(--line2);border-radius:6px;padding:3px 9px}
-  .mock-card{background:#0b0b12;border:1px solid var(--line2);border-radius:14px;padding:22px;text-align:center;margin-bottom:14px}
-  .mock-card .cat{font-family:'JetBrains Mono';font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
-  .mock-word{font-family:'Space Grotesk';font-weight:700;font-size:32px;letter-spacing:.04em;margin:14px 0 8px;
-    display:flex;justify-content:center;gap:7px;min-height:46px;flex-wrap:wrap;align-items:flex-end}
-  .mock-word .ltr{display:inline-flex;justify-content:center;align-items:flex-end;width:24px;height:40px;
-    line-height:1;transition:color .3s,transform .3s,border-color .3s}
-  .mock-word .ltr.blank{color:transparent;border-bottom:3px solid #34344a}
-  .mock-word .ltr.show{color:#fff;border-bottom:3px solid transparent}
-  .mock-word .ltr.just{color:var(--cyan);transform:translateY(-4px)}
-  .mock-word.win .ltr{color:var(--green);border-bottom-color:transparent}
-  .mock-hint{color:var(--faint);font-size:12.5px}
-  .mock-chat{display:flex;flex-direction:column;gap:7px;min-height:134px;justify-content:flex-end;overflow:hidden}
-  .chat-row{display:flex;gap:9px;align-items:center;font-size:13.5px;background:#ffffff07;border:1px solid var(--line);border-radius:9px;padding:7px 11px;animation:slideIn .34s ease}
-  @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .chat-row .av{width:22px;height:22px;border-radius:50%;flex:none;font-size:11px;display:grid;place-items:center;color:#0b0b12;font-weight:700}
-  .chat-row .u{color:var(--muted);font-weight:600}
-  .chat-row.win{background:#34d39914;border-color:#34d39940}
-  .chat-row.win .badge{margin-left:auto;font-size:11px;color:var(--green);font-weight:700;font-family:'JetBrains Mono'}
-  .splat{position:absolute;right:-8px;top:30%;width:50px;height:auto;
-    filter:drop-shadow(0 10px 20px #16a34a55);transform:rotate(8deg) scale(0);opacity:0;
-    transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
-  .splat.show{transform:rotate(8deg) scale(1);opacity:1;animation:bob 2.6s ease-in-out .5s infinite}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-8px) rotate(8deg)}}
 
   /* ---------- sections ---------- */
   section{position:relative}
   .sec{padding:84px 0}
   .sec-head{text-align:center;max-width:640px;margin:0 auto 52px}
   .kicker{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  /* Marks a feature that needs Pro. Deliberately quieter than .ptag, which is
+     the launch-price shout: this is a label on a thing, not a sales line. It
+     has to be legible enough that nobody reaches the pricing card surprised. */
+  .pro-badge{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle;
+    font-family:'JetBrains Mono';font-size:10px;font-weight:700;letter-spacing:.12em;
+    color:#cfa6ff;background:color-mix(in srgb,var(--accent) 16%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+    border-radius:999px;padding:2px 8px;margin-left:8px;position:relative;top:-1px}
+  h2 .pro-badge,h3 .pro-badge{font-size:11px;padding:3px 9px;top:-4px}
   h2{font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:12px 0 14px}
   .sec-head p{color:var(--muted);font-size:17px}
 
@@ -286,8 +274,6 @@
     .nav .links{display:none}
     .hamburger{display:block}
     .nav .btn-primary.desktop-cta{display:none}
-    .hero-grid{grid-template-columns:1fr;gap:40px}
-    .mock{order:-1;max-width:440px;margin:0 auto}
     .stats{grid-template-columns:repeat(2,1fr);gap:24px 14px}
     .games,.steps,.feats,.pricing{grid-template-columns:1fr}
     #mobileMenu.open{display:block;position:fixed;inset:70px 0 auto 0;background:#0b0b12f7;border-bottom:1px solid var(--line2);
@@ -296,6 +282,7 @@
     #mobileMenu .btn{width:100%;justify-content:center;margin-top:18px}
   }
 </style>
+<link rel="stylesheet" href="demo-sections.css">
 </head>
 <body>
 <div class="bg-atmos"></div>
@@ -306,6 +293,7 @@
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="WordGuess"><span class="wm" aria-hidden="true"><i style="--i:0">W</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">d</i><i style="--i:4">G</i><i style="--i:5">u</i><i style="--i:6">e</i><i style="--i:7">s</i><i style="--i:8">s</i></span></a>
     <div class="links">
+      <a href="#try">Try it</a>
       <a href="#games">Games</a>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
@@ -319,6 +307,7 @@
     </button>
   </div>
   <div id="mobileMenu">
+    <a href="#try">Try it</a>
     <a href="#games">Games</a>
     <a href="#how">How it works</a>
     <a href="#features">Features</a>
@@ -331,38 +320,24 @@
 <a id="top"></a>
 
 <!-- HERO -->
+<!-- One centred column of text. There was a hand-drawn mock of the overlay in
+     a right-hand column here; the playable demos immediately below are the
+     real overlays, so the mock was a picture of something you can type into
+     600 px lower down. Dropping it also shortens the hero enough that the
+     first demo starts around the fold. -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>For TikTok & Twitch streamers</span>
-      <h1>Your chat <span class="g">is the game.</span></h1>
-      <p class="lead">Drop a live, interactive game overlay into OBS and let your viewers play in real time — guessing, scrambling, voting and tugging straight from chat. No bots to wrangle. No setup headaches.</p>
-      <div class="hero-cta">
-        <a href="#download" class="btn btn-primary btn-lg" id="heroDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download for Windows</a>
-        <a href="#games" class="btn btn-ghost btn-lg">See the games</a>
-      </div>
-      <div class="hero-note">
-        <span><span class="ic">✓</span> Free to use</span>
-        <span><span class="ic">✓</span> Runs locally — your stream, your machine</span>
-        <span><span class="ic">✓</span> Works as an OBS browser source</span>
-      </div>
+    <span class="eyebrow"><span class="dot"></span>For TikTok & Twitch streamers</span>
+    <h1>Your chat <span class="g">is the game.</span></h1>
+    <p class="lead">Drop a live, interactive game overlay into OBS and let your viewers play in real time, guessing, scrambling, voting and tugging straight from chat. No bots to wrangle. No setup headaches.</p>
+    <div class="hero-cta">
+      <a href="#download" class="btn btn-primary btn-lg" id="heroDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download for Windows</a>
+      <a href="#try" class="btn btn-ghost btn-lg">Play it right here</a>
     </div>
-
-    <div class="mock reveal">
-      <span class="mock-tag">overlay</span>
-      <div class="mock-card">
-        <div class="cat" id="heroCat">Category · Animals</div>
-        <div class="mock-word" id="heroWord"></div>
-        <div class="mock-hint" id="heroHint">Hint drops every 15s · type your guess in chat</div>
-      </div>
-      <div class="mock-chat" id="heroChat"></div>
-      <svg class="splat" id="heroSplat" viewBox="0 0 64 80" aria-hidden="true">
-        <defs><radialGradient id="slime" cx="38%" cy="28%" r="80%">
-          <stop offset="0%" stop-color="#8ff3bd"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#0e7a47"/>
-        </radialGradient></defs>
-        <path fill="url(#slime)" d="M32 3c12 17 20 27 20 39a20 20 0 0 1-40 0C12 30 20 20 32 3z"/>
-        <ellipse cx="24" cy="31" rx="5.5" ry="7.5" fill="#ffffff5c"/>
-      </svg>
+    <div class="hero-note">
+      <span><span class="ic">✓</span> Free download, no account</span>
+      <span><span class="ic">✓</span> Runs locally, on your own machine</span>
+      <span><span class="ic">✓</span> Works as an OBS browser source</span>
     </div>
   </div>
 </section>
@@ -376,6 +351,148 @@
       <div class="stat"><div class="n">100%</div><div class="l">Local & private</div></div>
       <div class="stat"><div class="n">1080p</div><div class="l">OBS overlay ready</div></div>
     </div>
+  </div>
+</section>
+
+<!-- PLAYABLE DEMOS -->
+<section class="sec" id="try">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Try it here</span>
+      <h2>Play it before you download it</h2>
+      <p>These are the real overlays, the same files OBS loads, running in your browser with nothing behind them. Click, type, and see exactly what your chat would see.</p>
+    </div>
+
+    <!-- Word Guess -->
+    <div class="wg-demo reveal" data-wg="wordguess">
+      <div class="wg-copy">
+        <span class="kicker">Word Guess</span>
+        <h2>The whole chat races for it</h2>
+        <p class="lede">A hidden word, a category, and <b>a letter revealed every few seconds</b>. First correct guess in chat takes the points, and the longer it takes the less the word is worth.</p>
+        <p class="hint">Type a guess below. <b>You can actually win this one.</b></p>
+        <p class="hint">Like every mode, it runs on a transparent background, so in OBS it sits straight over your gameplay.</p>
+        <p class="wg-note"></p>
+      </div>
+      <div class="wg-stage">
+        <div class="wg-frame">
+          <div class="wg-inner">
+            <div class="wg-chrome">
+              <span class="wg-live"><i></i>LIVE</span>
+              <span class="wg-scene">Word Guess</span>
+              <span class="wg-right">
+                <span class="wg-seg">
+                  <button type="button" data-op="0" aria-pressed="true">Transparent</button>
+                  <button type="button" data-op="1" aria-pressed="false">Solid</button>
+                </span>
+              </span>
+            </div>
+            <div class="wg-scene-bg">
+              <div class="wg-ratio"><iframe src="demo/wordguess.html" title="Word Guess demo" scrolling="no" loading="lazy"></iframe></div>
+            </div>
+          </div>
+        </div>
+        <div class="wg-frame wg-chat">
+          <div class="wg-inner">
+            <div class="wg-chrome"><span class="wg-scene">CHAT</span><span class="wg-right">2 platforms</span></div>
+            <div class="wg-log"></div>
+            <form class="wg-form" autocomplete="off">
+              <input placeholder="Type your guess" maxlength="24" aria-label="Your guess">
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drop 4 -->
+    <div class="wg-demo reveal" data-wg="drop4">
+      <div class="wg-copy">
+        <span class="kicker">Drop 4</span>
+        <h2>You against the entire chat</h2>
+        <p class="lede">You drop from the controller. <b>Chat votes the column</b> by typing 1 to 7, and the loudest column wins. Gifts can buy a column extra weight.</p>
+        <p class="hint">You are <b>red</b>. Click a column in the overlay to drop.</p>
+        <p class="hint">Watch the chat panel: a bare number is a vote, anything else is just talk.</p>
+        <p class="wg-note"></p>
+      </div>
+      <div class="wg-stage">
+        <div class="wg-frame">
+          <div class="wg-inner">
+            <div class="wg-chrome">
+              <span class="wg-live"><i></i>LIVE</span>
+              <span class="wg-scene">Drop 4</span>
+              <span class="wg-right">
+                <span class="wg-seg">
+                  <button type="button" data-op="0" aria-pressed="true">Transparent</button>
+                  <button type="button" data-op="1" aria-pressed="false">Solid</button>
+                </span>
+              </span>
+            </div>
+            <div class="wg-scene-bg">
+              <div class="wg-ratio"><iframe src="demo/drop4.html" title="Drop 4 demo" scrolling="no" loading="lazy"></iframe></div>
+            </div>
+          </div>
+        </div>
+        <div class="wg-frame wg-chat">
+          <div class="wg-inner">
+            <div class="wg-chrome"><span class="wg-scene">CHAT</span><span class="wg-right">voting with 1&ndash;7</span></div>
+            <div class="wg-log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Splat FX -->
+    <div class="wg-demo reveal" data-wg="splat">
+      <div class="wg-copy">
+        <span class="kicker">Splat FX</span>
+        <h2>Chat throws things at your stream</h2>
+        <p class="lede">Viewers type <b>!slime</b>, <b>!poop</b> or <b>!splat</b> and it lands on your overlay, with their name on it. Per-user cooldowns keep it from becoming a mess.</p>
+        <p class="hint">Hit a button inside the overlay to try it. <b>Sound is on</b>, so keep that in mind.</p>
+        <p class="hint">It is a separate browser source, so the splats land on your gameplay without touching the game.</p>
+      </div>
+      <div class="wg-stage">
+        <div class="wg-frame">
+          <div class="wg-inner">
+            <div class="wg-chrome">
+              <span class="wg-live"><i></i>LIVE</span>
+              <span class="wg-scene">Splat FX</span>
+              <span class="wg-right">Browser source &middot; <span class="wg-dim">1920 &times; 1080</span></span>
+            </div>
+            <div class="wg-scene-bg">
+              <div class="wg-ratio"><iframe src="demo/splat.html" title="Splat FX demo" scrolling="no" loading="lazy"></iframe></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat overlay -->
+    <div class="wg-demo reveal" data-wg="chat">
+      <div class="wg-copy">
+        <span class="kicker">Chat overlay</span><span class="pro-badge">PRO</span>
+        <h2>Both chats, one feed</h2>
+        <p class="lede">TikTok and Twitch side by side, every message <b>badged with where it came from</b>. Twitch and 7TV emotes render inline, and each name keeps its own colour so regulars stay recognisable.</p>
+        <p class="hint">No panel, no box, no background. Just outlined text, so it reads over anything.</p>
+        <p class="hint">Another separate browser source, so you can put it anywhere on your scene.</p>
+        <p class="hint">This one needs <b>Pro</b>, along with running both platforms at once. The game and splat overlays are free.</p>
+      </div>
+      <div class="wg-stage">
+        <div class="wg-frame">
+          <div class="wg-inner">
+            <div class="wg-chrome">
+              <span class="wg-live"><i></i>LIVE</span>
+              <span class="wg-scene">Chat overlay</span>
+              <span class="wg-right">Browser source &middot; <span class="wg-dim">1920 &times; 1080</span></span>
+            </div>
+            <div class="wg-scene-bg">
+              <div class="wg-ratio"><iframe src="demo/chatoverlay.html" title="Chat overlay demo" scrolling="no" loading="lazy"></iframe></div>
+            </div>
+          </div>
+        </div>
+        <p class="wg-cap">Shown over a stand-in scene, not real gameplay. There is no panel behind the text, only a dark outline, which is what keeps it readable whatever is under it.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -421,11 +538,11 @@
     </div>
     <div class="feats">
       <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div><h4>Real chat interaction</h4><p>Guesses, votes and commands are read live from your chat — no clunky bot commands to memorize.</p></div></div>
-      <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div><div><h4>Splat FX</h4><p>!slime, !poop and !splat let viewers fling reactions across your overlay, with per-user cooldowns.</p></div></div>
+      <div class="feat reveal"><div class="ic"><img src="assets/splat-icon.webp" width="32" height="32" alt="" decoding="async" loading="lazy"></div><div><h4>Splat FX</h4><p>!slime, !poop and !splat let viewers fling reactions across your overlay, with per-user cooldowns.</p></div></div>
       <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><div><h4>Live leaderboards</h4><p>Points stack across rounds so your regulars climb the board and keep coming back.</p></div></div>
       <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".8" fill="#f472b6"/><circle cx="17.5" cy="10.5" r=".8" fill="#f472b6"/><circle cx="8.5" cy="7.5" r=".8" fill="#f472b6"/><circle cx="6.5" cy="12.5" r=".8" fill="#f472b6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.6h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/></svg></div><div><h4>Themes & sounds</h4><p>Recolor the overlay to match your brand and toggle game sounds and countdown stings.</p></div></div>
-      <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h4>Runs on your machine</h4><p>Everything runs locally as a localhost overlay — nothing routed through someone else's server.</p></div></div>
-      <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h4>Dual-platform <span style="color:var(--accent);font-size:11px;font-family:JetBrains Mono">PRO</span></h4><p>Run TikTok and Twitch at the same time and merge both chats into one game.</p></div></div>
+      <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></div><div><h4>Chat overlay <span class="pro-badge">PRO</span></h4><p>Both chats in one feed, every message badged with where it came from. Twitch and 7TV emotes render inline.</p></div></div>
+      <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h4>Dual-platform <span class="pro-badge">PRO</span></h4><p>Run TikTok and Twitch at the same time and merge both chats into one game.</p></div></div>
     </div>
   </div>
 </section>
@@ -491,7 +608,7 @@
       <h2>Good to know</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. The free version includes every game mode and feature, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and unlocks both platforms at once.</div></details>
+      <details class="reveal"><summary>Is it really free?<span class="chev">＋</span></summary><div class="body">Yes. Every game mode is free, with a 1 hour/day limit on live-connected play and one platform at a time. Pro is a one-time purchase that removes the limit and adds both platforms at once, the chat overlay and a shareable overlay link.</div></details>
       <details class="reveal"><summary>How do I get my Pro key?<span class="chev">＋</span></summary><div class="body">Checkout runs on Gumroad, which handles the payment and any sales tax. Your key is on the receipt Gumroad emails you, usually within seconds. Paste it into the app under License and Pro switches on. Lost the email? Gumroad's library page has it, or email us and we will resend it.</div></details>
       <details class="reveal"><summary>How many computers can I use Pro on?<span class="chev">＋</span></summary><div class="body">Two. A streaming PC and a laptop, for example. Your key activates online the first time you use it on each machine, then works offline after that. Moving to a new computer? Click Remove license on the old one and the slot frees up straight away.</div></details>
       <details class="reveal"><summary>Do I need anything to connect to TikTok?<span class="chev">＋</span></summary><div class="body">TikTok works right away through a free shared connection. For the most reliable results, a built-in setup screen helps you grab your own free key (about a minute) so you're on your own quota. Twitch needs nothing extra.</div></details>
@@ -522,7 +639,7 @@
         <div class="muted">Live chat games for TikTok &amp; Twitch streamers. Your overlay, your machine, your audience.</div>
       </div>
       <div class="foot-links">
-        <div class="foot-col"><h5>Product</h5><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
+        <div class="foot-col"><h5>Product</h5><a href="#try">Try it</a><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
         <div class="foot-col"><h5>Support</h5><a href="#faq">FAQ</a><a href="#how">Setup guide</a><a href="#" id="contactLink">Contact</a></div>
         <div class="foot-col"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
@@ -733,96 +850,7 @@
   var yr = $('yr'); if(yr) yr.textContent = new Date().getFullYear();
 })();
 
-// ---------- animated hero: moving chat that reveals the answer ----------
-(function(){
-  var word = document.getElementById('heroWord');
-  var chat = document.getElementById('heroChat');
-  var cat  = document.getElementById('heroCat');
-  var splat= document.getElementById('heroSplat');
-  if(!word || !chat || !cat) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // reveal: which letter indices are pre-shown; each non-win msg may reveal one more
-  var ROUNDS = [
-    { cat:'Animals', word:'PENGUIN', start:[0], chat:[
-      { u:'kayla_plays', c:'is it a penguin??', col:'#22d3ee', reveal:2 },
-      { u:'devv',        c:'ostrich? 🐧',        col:'#f472b6', reveal:4 },
-      { u:'mike2k',      c:'PENGUIN',           col:'#34d399', win:true }
-    ]},
-    { cat:'Food', word:'WAFFLE', start:[0], chat:[
-      { u:'sora',  c:'mmm pancakes',  col:'#fbbf24', reveal:1 },
-      { u:'jbtv',  c:'is it waffle 🧇', col:'#22d3ee', reveal:3 },
-      { u:'lina',  c:'WAFFLE',         col:'#34d399', win:true }
-    ]},
-    { cat:'Places', word:'TOKYO', start:[0], chat:[
-      { u:'kev',  c:'paris?',  col:'#f472b6', reveal:2 },
-      { u:'mia',  c:'tokyo?? 🗼', col:'#22d3ee', reveal:3 },
-      { u:'rayy', c:'TOKYO',   col:'#34d399', win:true }
-    ]}
-  ];
-
-  function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
-  function renderWord(w, revealed, win){
-    word.className = 'mock-word' + (win ? ' win' : '');
-    word.innerHTML = '';
-    for(var i=0;i<w.length;i++){
-      var shown = win || revealed.indexOf(i) !== -1;
-      var s = document.createElement('span');
-      s.className = 'ltr ' + (shown ? 'show' : 'blank');
-      s.textContent = shown ? w[i] : ' ';
-      word.appendChild(s);
-    }
-  }
-  function flash(i){
-    var els = word.querySelectorAll('.ltr');
-    if(els[i]){ els[i].classList.add('just'); setTimeout(function(){ els[i] && els[i].classList.remove('just'); }, 480); }
-  }
-  function addRow(m, win){
-    while(chat.children.length >= 3) chat.removeChild(chat.firstChild);
-    var row = document.createElement('div');
-    row.className = 'chat-row' + (win ? ' win' : '');
-    row.innerHTML = '<span class="av" style="background:'+m.col+'">'+esc(m.u.charAt(0))+'</span>'
-      + '<span class="u">'+esc(m.u)+'</span> ' + esc(m.c)
-      + (win ? '<span class="badge">+100 ✓</span>' : '');
-    chat.appendChild(row);
-  }
-  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-
-  function playRound(r){
-    cat.textContent = 'Category · ' + r.cat;
-    var revealed = r.start.slice();
-    renderWord(r.word, revealed, false);
-    chat.innerHTML = '';
-    if(splat) splat.classList.remove('show');
-    return sleep(750).then(function step(i){
-      i = i || 0;
-      if(i >= r.chat.length) return sleep(450);
-      var m = r.chat[i];
-      if(m.win){
-        addRow(m, true);
-        renderWord(r.word, revealed, true);
-        if(splat) splat.classList.add('show');
-        return sleep(2050).then(function(){ return step(i+1); });
-      }
-      if(typeof m.reveal === 'number'){ revealed.push(m.reveal); renderWord(r.word, revealed, false); flash(m.reveal); }
-      addRow(m, false);
-      return sleep(1150).then(function(){ return step(i+1); });
-    });
-  }
-
-  if(reduce){
-    var r = ROUNDS[0];
-    cat.textContent = 'Category · ' + r.cat;
-    renderWord(r.word, [], true);
-    addRow(r.chat[0], false);
-    addRow(r.chat[r.chat.length-1], true);
-    if(splat) splat.classList.add('show');
-    return;
-  }
-  (function loop(idx){
-    playRound(ROUNDS[idx % ROUNDS.length]).then(function(){ loop(idx+1); });
-  })(0);
-})();
 </script>
+<script src="demo-sections.js" defer></script>
 </body>
 </html>

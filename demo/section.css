@@ -1,0 +1,166 @@
+/* Shared styling for the demo sections.
+ *
+ * One file rather than a copy per preview: these five sections end up next to
+ * each other on the landing page, and five drifting copies of "the card" is
+ * how a page stops looking designed. Merging into index.html later is then one
+ * block, not a reconciliation.
+ */
+
+:root{
+  --bg:#07070b;
+  --panel:#0c0c13;
+  --txt:#f4f4f8;
+  --muted:#9a9ab0;
+  --faint:#5f5f6e;
+  --accent:#a855f7;
+  --accent2:#c08bff;
+  --green:#34d399;
+  --live:#ff4d5e;
+  --radius:18px;
+
+  /* One hairline, defined once. A flat 1px grey border is the single biggest
+     giveaway of an undesigned card: real edges catch light at the top and fall
+     away at the bottom, so this is a gradient, not a colour. */
+  --edge:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 38%,rgba(255,255,255,.02));
+  /* Layered, not one big blob: a tight contact shadow, a mid lift, and a wide
+     ambient pool. */
+  --lift:0 1px 2px rgba(0,0,0,.5),0 10px 26px -10px rgba(0,0,0,.65),0 46px 90px -38px rgba(0,0,0,.95);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  line-height:1.6;letter-spacing:-.011em;
+}
+
+/* ---- section shell ---- */
+.sec{max-width:1240px;margin:0 auto;padding:84px 24px;display:grid;
+  grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:52px;align-items:center}
+
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;color:var(--accent2);margin-bottom:16px}
+.tag::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 10px currentColor}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;
+  line-height:1.06;letter-spacing:-.035em;margin-bottom:16px}
+.lede{color:var(--muted);font-size:17px;margin-bottom:22px}
+.lede b{color:var(--txt);font-weight:600}
+.hint{font-size:14px;color:var(--muted)}
+.hint+.hint{margin-top:9px}
+.hint b{color:var(--txt);font-weight:600}
+.note{margin-top:16px;font-size:14px;font-weight:600;color:var(--green);min-height:21px}
+
+/* ---- the stage: overlay window + chat, with light behind them ---- */
+.stage{position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr) 262px;gap:16px;align-items:stretch}
+/* Ambient bloom. The card used to sit on flat black, which is why it read as a
+   screenshot pasted onto the page rather than a thing with presence. */
+.stage::before{
+  content:'';position:absolute;inset:-14% -8% -22%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(44% 54% at 34% 28%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 72%),
+    radial-gradient(40% 46% at 76% 76%,color-mix(in srgb,#2f7dff 26%,transparent),transparent 74%);
+  filter:blur(56px);opacity:.5;
+}
+.stage>*{position:relative;z-index:1}
+
+/* The gradient-hairline frame. padding:1px over a gradient is the trick: the
+   parent is the border, the child covers all but one pixel of it. */
+.frame{border-radius:var(--radius);padding:1px;background:var(--edge);box-shadow:var(--lift)}
+.frame>.inner{border-radius:calc(var(--radius) - 1px);background:var(--panel);overflow:hidden;
+  display:flex;flex-direction:column;height:100%}
+
+/* ---- stream-window chrome ---- */
+/* Tells the visitor what they are looking at before they read a word of copy.
+   Deliberately carries no viewer count or other number: an invented statistic
+   on a sales page is a lie, however small. */
+.chrome{display:flex;align-items:center;gap:10px;flex:none;
+  padding:0 14px;height:40px;font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--faint);background:rgba(255,255,255,.028);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.chrome .live{display:inline-flex;align-items:center;gap:7px;color:#ffb9c0;
+  background:color-mix(in srgb,var(--live) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--live) 38%,transparent);
+  border-radius:999px;padding:3px 10px;letter-spacing:.13em;font-size:10px}
+.chrome .live i{width:6px;height:6px;border-radius:50%;background:var(--live);
+  box-shadow:0 0 9px var(--live);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chrome .scene{color:#b7b7c8}
+.chrome .right{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--faint)}
+
+/* ---- the overlay itself ---- */
+/* What sits behind the overlay, standing in for gameplay. It has to be bright
+   enough to actually read as something, or "transparent background" is an
+   invisible claim and the transparent/solid switch looks like it does nothing.
+   A wash, not game footage. */
+.scene-bg{position:relative;flex:1;min-height:0;
+  background:
+    radial-gradient(56% 72% at 22% 24%,rgba(226,150,86,.30),transparent 62%),
+    radial-gradient(52% 66% at 78% 76%,rgba(72,128,220,.28),transparent 64%),
+    radial-gradient(42% 52% at 54% 96%,rgba(224,88,162,.18),transparent 66%),
+    linear-gradient(158deg,#241e36 0%,#121319 58%,#08080c 100%)}
+.ratio{width:100%;position:relative;overflow:hidden}
+.ratio iframe{position:absolute;top:0;left:0;width:1920px;height:1080px;
+  border:0;display:block;transform-origin:top left}
+
+/* ---- chat panel ---- */
+.chat .inner{background:linear-gradient(180deg,#0e0e16,#0a0a10)}
+.chat .chrome{height:40px}
+.log{flex:1 1 0;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  gap:5px;padding:12px 13px;font-size:13px;line-height:1.42}
+.msg{opacity:0;transform:translateY(5px);animation:in .24s ease forwards;
+  word-break:break-word;display:flex;align-items:flex-start;gap:7px}
+@keyframes in{to{opacity:1;transform:none}}
+.msg .plogo{width:14px;height:14px;flex:none;margin-top:3px}
+.msg .plogo.tw{color:#a970ff}
+.msg .plogo.tt{color:#dfe0ea}
+.msg .u{font-weight:600;flex:none}
+.msg .t{color:#c3c3d2;min-width:0}
+.msg.sys{color:var(--faint);font-style:italic;font-size:12px;padding-left:1px}
+.msg.sys .t{color:var(--faint)}
+.msg.me .u{color:var(--green)}
+.msg.me .t{color:var(--txt);font-weight:600}
+
+form{display:flex;gap:7px;padding:11px;flex:none;
+  border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+input{flex:1;min-width:0;background:#15151f;border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;padding:9px 11px;color:var(--txt);font:inherit;font-size:13px;outline:none;
+  transition:border-color .16s,box-shadow .16s}
+input:focus{border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+input::placeholder{color:var(--faint)}
+button{flex:none;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;
+  color:#fff;font:inherit;font-size:13px;font-weight:600;
+  background:linear-gradient(180deg,#b06bff,#8f3df0);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 6px 16px -8px rgba(168,85,247,.9)}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+
+/* ---- transparent / solid switch, in the window chrome ---- */
+/* The app ships both looks and they are genuinely different products to a
+   streamer, so the demo lets you flip rather than picking one and hoping. */
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.seg button{background:none;box-shadow:none;border-radius:999px;
+  padding:4px 11px;font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  color:var(--faint);transition:color .15s,background .15s}
+.seg button:hover{filter:none;color:#cfcfdd}
+.seg button[aria-pressed="true"]{color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+.cap{margin-top:13px;font-size:12.5px;color:var(--faint)}
+
+@media (max-width:980px){
+  .sec{grid-template-columns:minmax(0,1fr);gap:28px;padding:56px 20px}
+  h2{font-size:31px}
+  .stage{grid-template-columns:minmax(0,1fr);gap:12px}
+  .chat{height:270px}
+  .stage::before{filter:blur(44px);opacity:.42}
+}
+@media (prefers-reduced-motion:reduce){
+  .msg{animation:none;opacity:1;transform:none}
+  .chrome .live i{animation:none}
+}
