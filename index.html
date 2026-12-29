@@ -20,6 +20,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* WordGuess is a Windows app, so a phone or tablet gets "send it to my PC"
+   where a computer gets the download. Runs before first paint so the wrong
+   button never flashes. iPadOS calls itself a Mac, hence the touch check. */
+(function(n){
+  var ua = n.userAgent || '';
+  if(/iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1))
+    document.documentElement.classList.add('is-phone');
+})(navigator);
+</script>
 <style>
   :root{
     --bg:#08080d; --bg2:#0c0c14; --panel:#13131d; --panel2:#191926;
@@ -268,9 +278,27 @@
     transition:opacity .25s,transform .25s;box-shadow:0 16px 50px #00000099;max-width:90vw;text-align:center}
   #notice.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* phone visitors: see the script at the top of <head> */
+  .phone-only{display:none!important}
+  .is-phone .phone-only{display:revert!important}
+  .is-phone .btn.phone-only{display:inline-flex!important}
+  .is-phone .pc-only{display:none!important}
+  /* iOS zooms the whole page when a field under 16px gets focus */
+  .is-phone input{font-size:16px!important}
+  .send{max-width:400px;margin:0 auto}
+  .send .btn{width:100%;justify-content:center;min-height:52px}
+  .send .btn[hidden]{display:none}
+  .send .btn + .btn:not([hidden]){margin-top:12px}
+  .send-or{margin:24px 0 8px;font-size:14.5px;color:var(--muted)}
+  .send-url{display:block;padding:14px 10px;border:1px solid var(--line2);border-radius:12px;background:#08080d99;
+    font-family:'JetBrains Mono',monospace;font-size:clamp(12.5px,3.4vw,16px);color:var(--txt);
+    -webkit-user-select:all;user-select:all}
+
   /* mobile */
   #mobileMenu{display:none}
   @media(max-width:860px){
+    #cookie{right:22px}
+    .is-phone .cta-band{padding:44px 20px}
     .nav .links{display:none}
     .hamburger{display:block}
     .nav .btn-primary.desktop-cta{display:none}
@@ -313,7 +341,7 @@
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="#download" class="btn btn-primary">Download free</a>
+    <a href="#download" class="btn btn-primary"><span class="pc-only">Download free</span><span class="phone-only">Send it to my PC</span></a>
   </div>
 </header>
 
@@ -331,11 +359,13 @@
     <h1>Your chat <span class="g">is the game.</span></h1>
     <p class="lead">Drop a live, interactive game overlay into OBS and let your viewers play in real time, guessing, scrambling, voting and tugging straight from chat. No bots to wrangle. No setup headaches.</p>
     <div class="hero-cta">
-      <a href="#download" class="btn btn-primary btn-lg" id="heroDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download for Windows</a>
-      <a href="#try" class="btn btn-ghost btn-lg">Play it right here</a>
+      <a href="#download" class="btn btn-primary btn-lg pc-only" id="heroDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download for Windows</a>
+      <a href="#try" class="btn btn-ghost btn-lg pc-only">Play it right here</a>
+      <a href="#try" class="btn btn-primary btn-lg phone-only">Play it right here</a>
+      <a href="#download" class="btn btn-ghost btn-lg phone-only">Send it to my PC</a>
     </div>
     <div class="hero-note">
-      <span><span class="ic">✓</span> Free download, no account</span>
+      <span><span class="ic">✓</span> <span class="pc-only">Free download, no account</span><span class="phone-only">Free app for Windows PCs, no account</span></span>
       <span><span class="ic">✓</span> Runs locally, on your own machine</span>
       <span><span class="ic">✓</span> Works as an OBS browser source</span>
     </div>
@@ -567,7 +597,7 @@
           <li><span class="ck">✓</span> One platform at a time</li>
           <li><span class="ck">✓</span> Game + splat overlays</li>
         </ul>
-        <a href="#download" class="btn btn-ghost">Download free</a>
+        <a href="#download" class="btn btn-ghost"><span class="pc-only">Download free</span><span class="phone-only">Send it to my PC</span></a>
       </div>
       <div class="plan pro reveal">
         <span class="ptag">LAUNCH PRICE</span>
@@ -583,7 +613,7 @@
           <li><span class="ck">✓</span> Everything in Free</li>
         </ul>
         <a href="#pricing" class="btn btn-primary" id="buyBtn">Get Pro for $14</a>
-        <div class="buynote">Secure checkout by Gumroad. Sales tax handled for you.</div>
+        <div class="buynote"><span class="phone-only">Pro unlocks the Windows app, so you need a Windows PC. </span>Secure checkout by Gumroad. Sales tax handled for you.</div>
         <form class="wl" id="wlForm" novalidate hidden>
           <div class="row">
             <input type="email" id="wlEmail" name="email" placeholder="you@email.com"
@@ -625,8 +655,16 @@
     <div class="cta-band reveal">
       <span class="kicker">Ready when you are</span>
       <h2>Turn your next stream into a game</h2>
-      <p>Free download for Windows. Live on your stream in minutes.</p>
-      <a href="https://github.com/byteplayhq/wordguess/releases/latest/download/WordGuess-Windows.zip" class="btn btn-primary btn-lg" id="ctaDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download WordGuess — Free</a>
+      <p class="pc-only">Free download for Windows. Live on your stream in minutes.</p>
+      <a href="https://github.com/byteplayhq/wordguess/releases/latest/download/WordGuess-Windows.zip" class="btn btn-primary btn-lg pc-only" id="ctaDownload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download WordGuess — Free</a>
+      <p class="phone-only">WordGuess runs on the Windows PC you stream from. Send yourself the link and open it there.</p>
+      <div class="send phone-only">
+        <button type="button" class="btn btn-primary btn-lg" id="sendShare" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg> Send the link</button>
+        <a class="btn btn-primary btn-lg" id="sendMail" href="mailto:?subject=WordGuess%20for%20my%20stream&amp;body=Open%20this%20on%20your%20Windows%20PC%3A%20https%3A%2F%2Fbyteplayhq.github.io%2Fwordguess%2F%23download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg> Email it to myself</a>
+        <button type="button" class="btn btn-ghost btn-lg" id="sendCopy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg> <span id="sendCopyLabel" aria-live="polite">Copy the link</span></button>
+        <p class="send-or">Or type this in on your PC:</p>
+        <span class="send-url" id="sendUrl">byteplayhq.github.io/<wbr>wordguess</span>
+      </div>
     </div>
   </div>
 </section>
@@ -639,7 +677,7 @@
         <div class="muted">Live chat games for TikTok &amp; Twitch streamers. Your overlay, your machine, your audience.</div>
       </div>
       <div class="foot-links">
-        <div class="foot-col"><h5>Product</h5><a href="#try">Try it</a><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a></div>
+        <div class="foot-col"><h5>Product</h5><a href="#try">Try it</a><a href="#games">Games</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download"><span class="pc-only">Download</span><span class="phone-only">Get it on your PC</span></a></div>
         <div class="foot-col"><h5>Support</h5><a href="#faq">FAQ</a><a href="#how">Setup guide</a><a href="#" id="contactLink">Contact</a></div>
         <div class="foot-col"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></div>
       </div>
@@ -770,6 +808,40 @@
   ['heroDownload','ctaDownload'].forEach(function(id){
     var b = $(id); if(b) b.setAttribute('href', DOWNLOAD_URL);
   });
+  // Phone: hand the link to a PC. In-app browsers (TikTok's included) often
+  // have no share sheet and may block the clipboard, so email, copy and the
+  // address in plain text are all there, and copy only claims success when
+  // it worked.
+  var PAGE_URL = 'https://byteplayhq.github.io/wordguess/#download';
+  var share = $('sendShare'), mail = $('sendMail'), copy = $('sendCopy');
+  if(share && navigator.share){
+    share.hidden = false;
+    mail.className = 'btn btn-ghost btn-lg';
+    share.addEventListener('click', function(){
+      navigator.share({ title: 'WordGuess', text: 'WordGuess, open this on your Windows PC', url: PAGE_URL })
+        .catch(function(){ /* closed the sheet: nothing to say */ });
+    });
+  }
+  if(copy) copy.addEventListener('click', function(){
+    var label = $('sendCopyLabel');
+    function done(ok){
+      label.textContent = ok ? 'Copied' : 'Press and hold the address below';
+      clearTimeout(copy._t);
+      copy._t = setTimeout(function(){ label.textContent = 'Copy the link'; }, 3200);
+    }
+    function oldWay(){
+      var t = document.createElement('textarea'), ok = false;
+      t.value = PAGE_URL; t.readOnly = true;
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, t.value.length);
+      try { ok = document.execCommand('copy'); } catch(e){}
+      t.remove(); done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(PAGE_URL).then(function(){ done(true); }, oldWay);
+    else oldWay();
+  });
+
   var buyBtn = $('buyBtn');
   if(buyBtn){
     if(PRO_URL){
